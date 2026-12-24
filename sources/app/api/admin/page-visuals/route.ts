@@ -4,6 +4,7 @@ import {getUser} from '@/lib/auth';
 import {demand,HttpError} from '@/lib/permissions';
 import {apiError,jsonBody} from '@/lib/security';
 import {pageVisualSaveInput,visualSlots,visualImageId,visualVideoId} from '@/lib/page-visuals';
+import {refreshPublicData} from '@/lib/public-cache';
 import {readPageVisuals} from '@/lib/page-visuals-server';
 export const dynamic='force-dynamic';
 export async function GET(request:Request){try{const user=await getUser(request);demand(user,'visuals:manage');return Response.json({slots:visualSlots,values:await readPageVisuals()},{headers:{'Cache-Control':'no-store'}})}catch(error){return apiError(error)}}
@@ -23,5 +24,5 @@ export async function PUT(request:Request){try{
   await tx.query('INSERT INTO page_visuals (slot,value,version,media_id,image_id,updated_by) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT(slot) DO UPDATE SET value=EXCLUDED.value,version=EXCLUDED.version,media_id=EXCLUDED.media_id,image_id=EXCLUDED.image_id,updated_by=EXCLUDED.updated_by,updated_at=now()',[slot,value?JSON.stringify(value):null,next,mediaId,imageId,user.id]);
   await audit(tx,user.id,value?'visual:publish':'visual:reset',slot);
   return {value,version:next};
- });return Response.json({entry},{headers:{'Cache-Control':'no-store'}});
+ });refreshPublicData();return Response.json({entry},{headers:{'Cache-Control':'no-store'}});
  }catch(error){return apiError(error)}}

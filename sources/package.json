@@ -16,6 +16,7 @@
                     "test:e2e":  "playwright test",
                     "db:generate":  "drizzle-kit generate",
                     "db:migrate":  "node --import ./scripts/register.mjs scripts/migrate.ts",
+                    "db:copy":  "node --import ./scripts/register.mjs scripts/copy-database.ts",
                     "db:seed":  "node --import ./scripts/register.mjs scripts/seed.ts",
                     "db:bootstrap":  "node --import ./scripts/register.mjs scripts/bootstrap.ts"
                 },

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/lib/config';
 import { publicPaths } from '@/lib/settings';
-import {database} from '@/db/client';
 import {newsUrl} from '@/lib/news';
-import { listContent } from '@/db/repository';
+import {publishedNewsDates} from '@/db/news';
+import {listExperiences} from '@/lib/content';
 import {hasEnglishVersion,pageUrls} from '@/lib/seo';
 import {catalogueTopics,topicPath} from '@/lib/catalogue-seo';
 import {domainOf} from '@/lib/catalogue-metadata';
@@ -20,20 +20,21 @@ function entries(path:string,translated=true):MetadataRoute.Sitemap{
 }
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
- const [items,news]=await Promise.all([
-  listContent(),
-  (await database()).query<{id:string;updated_at:string}>('SELECT id,updated_at FROM news_articles WHERE published_at IS NOT NULL ORDER BY published_at DESC'),
+ // During a database outage, the fixed pages are still listed.
+ const [{items,unavailable},news]=await Promise.all([
+  listExperiences(),
+  publishedNewsDates().catch(error=>{console.error('[sitemap]',error instanceof Error?error.message:'Erreur');return []}),
  ]);
  const careers=new Set(items.filter(item=>item.kind==='metier').map(domainOf));
  const destinations=new Set(items.filter(item=>item.kind==='destination').map(categoryOf));
  const topics=catalogueTopics.filter(topic=>(topic.path==='/metiers'?careers:destinations).has(topic.slug));
  // /experiences and /catalogue display the same collection.
- const pages=publicPaths.filter(path=>path!=='/experiences'&&
+ const pages=publicPaths.filter(path=>path!=='/experiences'&&(unavailable||
   (path!=='/metiers'||careers.size>0)&&(path!=='/destinations'||destinations.size>0)&&
-  (path!=='/catalogue'||items.length>0));
+  (path!=='/catalogue'||items.length>0)));
  return [
   ...pages.flatMap(path=>entries(path)),
-  ...news.rows.map(row=>({...entries(newsUrl(row.id),false)[0],lastModified:row.updated_at})),
+  ...news.map(row=>({...entries(newsUrl(row.id),false)[0],lastModified:row.updated_at})),
   ...topics.flatMap(topic=>entries(topicPath(topic))),
   ...items.flatMap(item=>entries('/experiences/'+item.slug,hasEnglishVersion(item)).map(page=>({
    ...page,lastModified:item.updatedAt,

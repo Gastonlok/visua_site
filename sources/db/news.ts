@@ -3,6 +3,7 @@ import {cache} from 'react';
 import {z} from 'zod';
 import {database} from './client';
 import {audit} from './repository';
+import {publicCache} from '../lib/public-cache';
 import {newsTopics,type NewsArticle,type NewsTeaser,type NewsTopic} from '../lib/news';
 import {demand,HttpError,type User} from '../lib/permissions';
 
@@ -10,25 +11,26 @@ const columns = `id,title,topic,summary,coalesce('/media-images/'||image_id,'') 
  image_alt AS "imageAlt",published_at AS "publishedAt"`;
 const details = `${columns},body,image_credit AS "imageCredit",version,updated_at AS "updatedAt"`;
 
-export async function publishedNews(topic?:NewsTopic,limit?:number){
- try{
-  const result=await (await database()).query<NewsTeaser>(
+const readTeasers=publicCache('news-list',async(topic?:NewsTopic,limit?:number)=>(await (await database()).query<NewsTeaser>(
    `SELECT ${columns} FROM news_articles
     WHERE published_at IS NOT NULL AND ($1::text IS NULL OR topic=$1)
-    ORDER BY published_at DESC,id DESC LIMIT $2`,[topic??null,limit??null]);
-  return {items:result.rows,unavailable:false};
+    ORDER BY published_at DESC,id DESC LIMIT $2`,[topic??null,limit??null])).rows);
+
+export async function publishedNews(topic?:NewsTopic,limit?:number){
+ try{
+  return {items:await readTeasers(topic,limit),unavailable:false};
  }catch(error){
   console.error('[actualites]',error instanceof Error?error.message:'Erreur');
   return {items:[],unavailable:true};
  }
 }
 
-export const publishedArticle=cache(async(id:string)=>{
- if(!z.string().uuid().safeParse(id).success)return null;
- const result=await (await database()).query<NewsArticle>(
-  `SELECT ${details} FROM news_articles WHERE id=$1 AND published_at IS NOT NULL`,[id]);
- return result.rows[0]??null;
-});
+const readArticle=publicCache('news-article',async(id:string)=>(await (await database()).query<NewsArticle>(
+ `SELECT ${details} FROM news_articles WHERE id=$1 AND published_at IS NOT NULL`,[id])).rows[0]??null);
+export const publishedArticle=cache(async(id:string)=>z.string().uuid().safeParse(id).success?readArticle(id):null);
+
+export const publishedNewsDates=publicCache('news-dates',async()=>(await (await database()).query<{id:string;updated_at:string}>(
+ 'SELECT id,updated_at FROM news_articles WHERE published_at IS NOT NULL ORDER BY published_at DESC')).rows);
 
 export async function editorialNews(user:User){
  demand(user,'content:publish');

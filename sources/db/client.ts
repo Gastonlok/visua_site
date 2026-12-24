@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { connectionConfig } from '../lib/database-url';
 export type Row = Record<string, unknown>;
 export interface SqlConnection { query<T = Row>(sql: string, values?: unknown[]): Promise<{ rows: T[]; rowCount: number }> }
 export interface Database extends SqlConnection { transaction<T>(work: (tx: SqlConnection) => Promise<T>): Promise<T>; close(): Promise<void> }
@@ -27,7 +28,9 @@ export async function database(): Promise<Database> {
    return { ...adapt(pg), transaction: <T>(work: (tx: SqlConnection) => Promise<T>) => pg.transaction(tx => work(adapt(tx))), close: () => pg.close() };
   }
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL manquante.');
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 10000, connectionTimeoutMillis: 10000 });
+  const pool = new Pool({ ...connectionConfig(process.env.DATABASE_URL), max: 5, idleTimeoutMillis: 10000, connectionTimeoutMillis: 10000 });
+  // The pool replaces a connection closed by the server; without a listener, Node would stop.
+  pool.on('error', error => console.error('[base]', error.message));
   return { ...wrap(pool), async transaction<T>(work: (tx: SqlConnection) => Promise<T>) {
    const connection = await pool.connect();
    try { await connection.query('BEGIN'); const value = await work(wrap(connection)); await connection.query('COMMIT'); return value; }
