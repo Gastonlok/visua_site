@@ -1,0 +1,16 @@
+.news-panel .panel-heading{flex-wrap:wrap;gap:18px;margin-bottom:24px}
+.news-fields,.news-list{display:grid;gap:18px;border:0;padding:0;margin:0;min-width:0}
+.news-fields label,.news-picture>div{display:grid;gap:8px;min-width:0}
+.news-fields label span,.news-list a{display:flex;gap:6px;align-items:center}
+.news-fields textarea{min-height:84px;resize:vertical}
+.news-fields textarea[rows="10"]{min-height:230px}
+.news-fields .admin-toolbar{flex-wrap:wrap}
+.news-picture,.news-list article{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.news-list article{background:white;border:1px solid var(--rule);border-radius:16px;padding:16px}
+.news-picture>div,.news-list article>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.news-list article img{width:112px;height:76px;border-radius:10px;object-fit:cover}
+.news-list article span{font-size:14px;color:#52636e}
+.workspace .news-list h3{margin:6px 0 0;font-size:20px;line-height:1.25}
+.news-picture img{width:min(225px,100%);aspect-ratio:16/10;border-radius:14px;object-fit:cover}
+.news-picture input{font-size:14px;max-width:100%;min-width:0}
+.news-picture .btn{justify-self:start}

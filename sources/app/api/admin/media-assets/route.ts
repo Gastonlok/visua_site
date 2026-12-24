@@ -5,7 +5,7 @@ import {audit} from '@/db/repository';
 import {getUser} from '@/lib/auth';
 import {contentCategories} from '@/lib/content-categories';
 import {MEDIA_CHUNK_BYTES,mediaAssetUrl,mediaType} from '@/lib/media-assets';
-import {demand,HttpError} from '@/lib/permissions';
+import {can,demand,HttpError} from '@/lib/permissions';
 import {apiError,jsonBody} from '@/lib/security';
 
 export const runtime='nodejs';
@@ -18,7 +18,7 @@ const input=z.object({name:z.string().trim().min(1).max(180),mimeType:z.string()
 export async function GET(request:Request){try{
  const user=await getUser(request);demand(user,'content:write');
  const rows=(await (await database()).query<AssetRow>("SELECT id,name,kind,mime_type,byte_size,category,created_at,created_by FROM media_assets WHERE status='ready' ORDER BY created_at DESC,id")).rows;
- return Response.json({items:rows.map(row=>({id:row.id,name:row.name,kind:row.kind,mimeType:row.mime_type,byteSize:row.byte_size,category:row.category,url:mediaAssetUrl(row.id),previewUrl:'/api/admin/media-assets/'+row.id+'/content',createdAt:new Date(row.created_at).toISOString(),createdBy:row.created_by}))},{headers:{'Cache-Control':'no-store'}});
+ return Response.json({items:rows.map(row=>({id:row.id,name:row.name,kind:row.kind,mimeType:row.mime_type,byteSize:row.byte_size,category:row.category,url:mediaAssetUrl(row.id),previewUrl:'/api/admin/media-assets/'+row.id+'/content',createdAt:new Date(row.created_at).toISOString(),createdBy:row.created_by,canDelete:can(user,'content:delete')||row.created_by===user.id}))},{headers:{'Cache-Control':'no-store'}});
  }catch(error){return apiError(error)}}
 
 export async function POST(request:Request){try{

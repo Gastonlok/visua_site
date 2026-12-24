@@ -1,0 +1,11 @@
+.page-main.journal-article{max-width:1220px;margin-inline:auto;padding-block:36px 96px;overflow-wrap:anywhere}
+.journal-article article header{position:static;display:block;height:auto;background:none;border:0;box-shadow:none;padding:0;max-width:900px;margin:42px auto 32px;text-align:center}
+.journal-article .article-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:14px;color:#52636e}
+.journal-article .article-meta span{font-weight:700;color:#0064e0}
+.journal-article article h1{font-size:clamp(34px,4vw,64px);letter-spacing:-.043em;line-height:1.1;margin:18px 0 0;text-wrap:balance}
+.journal-article article header p{font-size:clamp(18px,1.5vw,23px);line-height:1.55;margin:24px auto 0;max-width:750px;color:#52636e}
+.journal-article figure{margin:0}
+.journal-article figure img{display:block;width:100%;height:auto;max-height:65vh;object-fit:cover;border-radius:24px}
+.journal-article figcaption{margin-top:8px;color:#52636e;font-size:13px}
+.journal-article .article-body{max-width:760px;margin:38px auto 0}
+.journal-article .article-body p{font-size:clamp(17px,1.3vw,20px);line-height:1.75;white-space:pre-line;margin:0 0 1.3em}

@@ -18,14 +18,13 @@ export const experienceInput=z.object({
 });
 export const leadInput=z.object({
  id:z.string().uuid(),ficheId:z.string().max(80).nullable().optional(),name:z.string().trim().min(2).max(100),email:z.string().trim().email().max(200).transform(v=>v.toLowerCase()),
- organization:z.string().trim().max(160).default(''),intent:z.enum(['demonstration','devis','partenariat','assistance','signalement']),
+ organization:z.string().trim().max(160).default(''),intent:z.enum(['demonstration','devis','partenariat','information','assistance','signalement']),
  message:z.string().trim().min(10).max(3000),consent:z.literal(true),website:z.string().max(200).optional(),
 });
 export const credentials=z.object({email:z.string().trim().email().max(200).transform(v=>v.toLowerCase()),password:z.string().min(12).max(128)});
 export const registration=credentials.extend({name:z.string().trim().min(2).max(100)});
 export function publicationIssue(e:z.infer<typeof experienceInput>) {
  if(!['verified','published'].includes(e.status))return '';
- if((e.image&&(!e.imageCredit||!e.imageSource))||(!e.image&&e.format!=='text'))return 'Une image et ses crédits sont requis avant publication.';
  if(!e.isDemo&&!e.rightsConfirmed)return 'Confirmez les droits et la validation éditoriale.';
  if(e.format!=='text'&&(!e.mediaUrl||!e.mediaCredit||!e.mediaSource||!e.transcript))return 'Le média, ses crédits et une alternative textuelle sont requis.';
  return '';

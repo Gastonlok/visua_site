@@ -3,7 +3,7 @@ import { database } from '@/db/client';
 import { audit } from '@/db/repository';
 import { getUser,hashPassword } from '@/lib/auth';
 import { registration } from '@/lib/validation';
-import { demand,HttpError } from '@/lib/permissions';
+import { demand,HttpError,roles } from '@/lib/permissions';
 import { jsonBody,apiError,pageNumber } from '@/lib/security';
 import { randomUUID } from 'node:crypto';
 export async function GET(request:Request){try{
@@ -14,14 +14,14 @@ export async function GET(request:Request){try{
  }catch(error){return apiError(error)}}
 export async function POST(request:Request){try{
  const actor=await getUser(request);demand(actor,'users:manage');
- const parsed=registration.extend({role:z.enum(['admin','editor','viewer'])}).safeParse(await jsonBody(request));if(!parsed.success)throw new HttpError(400,'Vérifiez le nom, le rôle, l’adresse et le mot de passe (12 caractères minimum).');
+ const parsed=registration.extend({role:z.enum(roles)}).safeParse(await jsonBody(request));if(!parsed.success)throw new HttpError(400,'Vérifiez le nom, le rôle, l’adresse et le mot de passe (12 caractères minimum).');
  const d=parsed.data,id=randomUUID(),hash=await hashPassword(d.password);
  await (await database()).transaction(async tx=>{await tx.query('INSERT INTO users (id,email,name,role,password_hash) VALUES ($1,$2,$3,$4,$5)',[id,d.email,d.name,d.role,hash]);await audit(tx,actor.id,'user:create',id)});
  return Response.json({id},{status:201});
  }catch(error){return apiError(error)}}
 export async function PATCH(request:Request){try{
  const actor=await getUser(request);demand(actor,'users:manage');
- const parsed=z.object({id:z.string().uuid(),role:z.enum(['admin','editor','viewer']),status:z.enum(['active','disabled']),password:z.string().min(12).max(128).optional()}).safeParse(await jsonBody(request));
+ const parsed=z.object({id:z.string().uuid(),role:z.enum(roles),status:z.enum(['active','disabled']),password:z.string().min(12).max(128).optional()}).safeParse(await jsonBody(request));
  if(!parsed.success)throw new HttpError(400,'Vérifiez le rôle, le statut et le mot de passe.');
  const d=parsed.data,hash=d.password?await hashPassword(d.password):null;
  await (await database()).transaction(async tx=>{

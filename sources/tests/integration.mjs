@@ -168,7 +168,18 @@ await test('administrator replaces the presentation image attached to a fiche',a
  assert.equal((await getImage(new Request(process.env.SITE_URL+first.url),{params:Promise.resolve({id:first.url.split('/').pop()})})).status,404);
  assert.equal(Number((await db.query('SELECT count(*) AS n FROM uploaded_images WHERE fiche_id=$1',[draft.id])).rows[0].n),1);
 });
-await test('publication validates credits, rights, URL protocols and text alternative',async()=>{
+await test('administrator publishes without image credits or presentation image',async()=>{
+ let item={...seed[2],id:crypto.randomUUID(),slug:'optional-presentation-image',format:'text',status:'published',isDemo:true,rightsConfirmed:true,version:0,imageCredit:'',imageSource:''};
+ let response;
+ for(const status of ['draft','review','verified','published']){response=await save(request({...item,status},{cookie:adminCookie}));assert.equal(response.status,200);item=(await response.json()).item;}
+ assert.ok(item.image);assert.equal(item.imageCredit,'');assert.equal(item.imageSource,'');
+ let publicItem=await contentBySlug(item.slug);assert.equal(publicItem.image,item.image);
+ const rendered=renderToStaticMarkup(await DetailPage({params:Promise.resolve({slug:item.slug})}));assert.doesNotMatch(rendered,/class="credits-line"/);
+ response=await save(request({...item,image:''},{cookie:adminCookie}));assert.equal(response.status,200);
+ publicItem=await contentBySlug(item.slug);assert.equal(publicItem.image,'');
+ assert.equal((await save(request({...publicItem,status:'archived'},{cookie:adminCookie}))).status,200);
+});
+await test('publication validates media credits, rights, URL protocols and text alternative',async()=>{
  assert.equal((await save(request({...draft,status:'published',isDemo:false,rightsConfirmed:false},{cookie:adminCookie}))).status,400);
  assert.equal((await save(request({...draft,image:'javascript:alert(1)'},{cookie:adminCookie}))).status,400);
  assert.equal((await save(request({...draft,status:'published',transcript:''},{cookie:adminCookie}))).status,400);

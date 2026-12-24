@@ -15,7 +15,8 @@ async function visibleAsset(id:string,request:Request){
  const url='/media-files/'+id,attachment=JSON.stringify({attachments:[{assetId:id}]});
  const row=(await (await database()).query<AssetRow>(`SELECT a.name,a.mime_type,a.byte_size,a.chunk_size,a.chunk_count,
   (EXISTS(SELECT 1 FROM media m JOIN fiches f ON f.id=m.fiche_id WHERE m.url=$2 AND f.status='published')
-   OR EXISTS(SELECT 1 FROM fiches f WHERE f.status='published' AND f.metadata @> $3::jsonb)) AS is_public
+   OR EXISTS(SELECT 1 FROM fiches f WHERE f.status='published' AND f.metadata @> $3::jsonb)
+   OR EXISTS(SELECT 1 FROM page_visuals v WHERE v.media_id=a.id)) AS is_public
   FROM media_assets a WHERE a.id=$1 AND a.status='ready'`,[id,url,attachment])).rows[0];
  if(!row)return null;if(row.is_public)return row;
  return can(await getUser(request),'content:write')?row:null;

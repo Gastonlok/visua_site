@@ -37,8 +37,8 @@ export async function ChildrenDiscovery({kind}:{kind:'metiers'|'territoires'}){
  const parent=kind==='metiers'?'/metiers':'/destinations';
  const other=kind==='metiers'?'/destinations/enfants':'/metiers/enfants';
  return <main id="main" className="page-main children-page">
-  <Link className="under-link" href={parent+'?lang='+locale}>{copy.back}</Link>
-  <SectionHero locale={locale} title={section.title} description={section.intro} eyebrow={copy.label} image="/images/hero-enfants-vr.webp" alt={locale==='en'?'Two children discovering virtual reality with an educator':'Deux enfants découvrent la réalité virtuelle avec une éducatrice'} credit={locale==='en'?'AI-generated illustration':'Illustration générée par IA'} action={{label:copy.activity,href:'#activites'}}/>
+  <SectionHero slot={'children.'+kind} locale={locale} title={section.title} description={section.intro} eyebrow={copy.label} image="/images/hero.webp" alt={locale==='en'?'The Lukenie River surrounded by forest in the DRC':'La rivière Lukenie au milieu de la forêt en RDC'} credit={locale==='en'?'Lukenie River · Valerius Tygart':'Rivière Lukenie · Valerius Tygart'} action={{label:copy.activity,href:'#activites'}}/>
+  <p className="children-back"><Link className="under-link" href={parent+'?lang='+locale}>{copy.back}</Link></p>
   <div id="activites" className="card-grid">{section.cards.map(({icon:Icon,...card})=><article className="children-card" key={card.title}>
    <span className="children-icon"><Icon size={32} strokeWidth={1.5} aria-hidden="true"/></span><h2>{card.title}</h2><p>{card.text}</p>
    <div className="children-activity"><h3>{copy.activity}</h3><p>{card.question}</p><details><summary>{copy.answer}</summary><p>{card.answer}</p></details></div>

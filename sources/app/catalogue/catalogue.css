@@ -1,0 +1,116 @@
+.page-main.catalogue-page > .section-hero {
+ min-height:clamp(420px,54svh,560px);
+ padding-block:62px 86px;
+ margin-bottom:32px;
+}
+.catalogue-page > .section-hero .eyebrow {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:18px;
+}
+.catalogue-page > .section-hero .eyebrow::before {
+ content:"";
+ width:26px;
+ height:2px;
+ background:currentColor;
+ flex-shrink:0;
+}
+.catalogue-page > .section-hero .catalogue-hero-copy > p {margin-top:18px;line-height:1.52;text-wrap:pretty}
+.catalogue-page .career-spotlight {margin-bottom:20px;padding:26px 30px}
+.catalogue-page .career-domain-nav {
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ scroll-snap-type:x proximity;
+ scrollbar-width:thin;
+ margin:0 -4px 18px;
+ padding:5px;
+}
+.catalogue-page .career-domain-nav a {
+ flex:1 0 auto;
+ scroll-snap-align:start;
+ min-height:46px;
+ font-size:14px;
+ padding:9px 15px;
+ gap:8px;
+}
+.catalogue-page .career-domain-nav a span {border-radius:20px;font-size:12px;min-width:25px;text-align:center}
+
+.catalogue-page :is(#catalogue-filters,#catalogue-results) {scroll-margin-top:120px}
+.catalogue-page .public-filters {
+ display:grid;
+ grid-auto-flow:column;
+ grid-template-columns:minmax(210px,1.5fr);
+ grid-auto-columns:minmax(0,1fr);
+ gap:16px;
+ padding:20px;
+ margin-bottom:18px;
+}
+.catalogue-page .public-filters label {min-width:0;font-weight:600}
+.catalogue-page .public-filters :is(input,select) {
+ width:100%;
+ min-width:0;
+ height:46px;
+ background-color:white;
+ font-size:14px;
+ font-weight:400;
+ padding:0 12px;
+}
+.catalogue-page .filter-actions {display:flex;align-items:center;justify-content:center;gap:16px}
+.catalogue-page .filter-actions .btn {min-height:46px;padding:10px 22px}
+.catalogue-page .filter-actions .under-link {font-size:14px}
+.catalogue-page .catalogue-summary {font-size:15px;font-weight:600;margin:0 0 14px}
+
+.catalogue-page .card-grid {gap:24px}
+.catalogue-page .experience-card {
+ display:flex;
+ flex-direction:column;
+ border:1px solid #e0e6ec;
+ background:white;
+ overflow-wrap:anywhere;
+}
+.catalogue-page .experience-card:not(.career-card) {padding-bottom:20px}
+.catalogue-page .experience-card:not(.career-card) > :not(.card-image) {margin-inline:20px}
+.catalogue-page .experience-card:not(.career-card) .card-image {border-radius:0;aspect-ratio:1.7;height:auto}
+.catalogue-page .experience-card .card-meta {flex-wrap:wrap;gap:6px}
+.catalogue-page .experience-card .card-bottom {margin-top:auto}
+.catalogue-page .experience-card .province-tags {margin-bottom:16px}
+.catalogue-page .experience-card:is(:hover,:focus-visible) {
+ border-color:#a9c7ed;
+ box-shadow:0 10px 26px #1c2b3310;
+}
+.catalogue-page .experience-card:is(:hover,:focus-visible) h3 {color:#005ac7}
+@media(prefers-reduced-motion:no-preference){
+ .catalogue-page .experience-card {transition:border-color .25s,box-shadow .25s,transform .25s}
+ .catalogue-page .experience-card:hover {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .catalogue-page .experience-card:hover img {transform:none}
+}
+@media(max-width:1340px){
+ .catalogue-page .public-filters:has([name=type]) {grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1150px){
+ .catalogue-page .public-filters {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalogue-page .public-filters:has([name=format]):not(:has([name=type])) .filter-actions {grid-column:1/-1}
+ .catalogue-page .card-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .page-main.catalogue-page > .section-hero {min-height:435px;padding-block:78px 74px;margin-bottom:24px}
+ .catalogue-page .career-spotlight {padding:22px}
+ .catalogue-page .career-domain-nav {margin-right:calc(-1 * var(--page-gutter));padding-right:var(--page-gutter)}
+ .catalogue-page :is(#catalogue-filters,#catalogue-results) {scroll-margin-top:76px}
+ .catalogue-page .public-filters,.catalogue-page .public-filters:has([name=type]) {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  padding:16px;
+ }
+ .catalogue-page .card-grid {grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:550px){
+ .catalogue-page .public-filters,.catalogue-page .public-filters:has([name=type]) {grid-template-columns:minmax(0,1fr);gap:12px}
+ .catalogue-page .public-filters :is(input,select) {font-size:16px}
+ .catalogue-page .filter-actions {justify-content:flex-start;gap:22px;margin-top:4px}
+ .catalogue-page .filter-actions .btn {flex:1}
+}

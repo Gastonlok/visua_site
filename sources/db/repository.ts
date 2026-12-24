@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { database, type SqlConnection } from './client';
 import type { Experience } from '../lib/models';
 import { withCatalogueMetadata } from '../lib/catalogue-metadata';
-import { HttpError, demand, type User } from '../lib/permissions';
+import { HttpError, can,demand, type User } from '../lib/permissions';
 type FicheRow = { id: string; slug: string; type: Experience['kind']; title: string; summary: string; body: string; status: Experience['status']; author_id: string | null; seo_title: string; seo_description: string; metadata: Partial<Experience>; version: number; updated_at: string | Date };
 type MediaRow = { fiche_id: string; url: string; type: string; credits: string; source: string; alt: string };
 type PointRow = { fiche_id: string; label: string; description: string; yaw: number; pitch: number };
@@ -53,7 +53,9 @@ async function validateMediaAssets(tx:SqlConnection,e:Experience){
 async function attachUploadedImage(tx: SqlConnection, e: Experience) {
  const id=uploadedImageId(e.image);
  if(id){
-  const linked=await tx.query('UPDATE uploaded_images SET fiche_id=$1 WHERE id=$2 AND (fiche_id IS NULL OR fiche_id=$1)',[e.id,id]);
+  const linked=await tx.query(`UPDATE uploaded_images SET fiche_id=$1 WHERE id=$2 AND (fiche_id IS NULL OR fiche_id=$1)
+   AND NOT EXISTS (SELECT 1 FROM page_visuals WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)`,[e.id,id]);
   if(!linked.rowCount)throw new HttpError(400,'Image téléversée introuvable ou déjà utilisée par une autre fiche.');
   await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1 AND id<>$2',[e.id,id]);
  }else await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1',[e.id]);
@@ -67,7 +69,7 @@ export async function saveContent(e: Experience, actor: User) {
  demand(actor, 'content:write');
  return (await database()).transaction(async tx => {
   const old = (await tx.query<FicheRow>('SELECT * FROM fiches WHERE id=$1 FOR UPDATE', [e.id])).rows[0];
-  if (actor.role !== 'admin' && (['verified','published','archived'].includes(e.status) || (old && ['verified','published','archived'].includes(old.status)))) throw new HttpError(403, 'Seul un administrateur peut modifier, publier ou archiver un contenu publié.');
+  if (!can(actor, 'content:publish') && (['verified','published','archived'].includes(e.status) || (old && ['verified','published','archived'].includes(old.status)))) throw new HttpError(403, 'Votre rôle ne permet pas de modifier, publier ou archiver un contenu publié.');
   if (old && (old.version !== e.version || old.slug !== e.slug)) throw new HttpError(409, 'Ce contenu a changé. Rechargez avant de l’enregistrer.');
   const transitions: Record<Experience['status'],Experience['status'][]>={draft:['draft','review'],review:['draft','review','verified'],verified:['draft','verified','published'],published:['published','archived'],archived:['archived','draft']};
   if(!transitions[old?.status||'draft'].includes(e.status))throw new HttpError(409,'Respectez les étapes : brouillon, à vérifier, vérifié, publié, archivé.');

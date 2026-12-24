@@ -1,13 +1,13 @@
 import { database } from '@/db/client';
 import { audit } from '@/db/repository';
 import { getUser } from '@/lib/auth';
-import { demand,HttpError } from '@/lib/permissions';
+import { can,demand,HttpError } from '@/lib/permissions';
 import { jsonBody,apiError,pageNumber } from '@/lib/security';
 import { z } from 'zod';
 export async function GET(request:Request){try{
- const user=await getUser(request);demand(user);const page=pageNumber(request);
- let condition=user.role==='admin'?'TRUE':user.role==='editor'?'r.fiche_id IN (SELECT id FROM fiches WHERE author_id=$1)':'r.user_id=$1';
- const values:unknown[]=user.role==='admin'?[]:[user.id],db=await database();
+ const user=await getUser(request);demand(user);if(user.role==='content_manager')throw new HttpError(403,'Votre rôle ne permet pas de consulter les demandes.');const page=pageNumber(request);
+ let condition=can(user,'requests:manage')?'TRUE':user.role==='editor'?'r.fiche_id IN (SELECT id FROM fiches WHERE author_id=$1)':'r.user_id=$1';
+ const values:unknown[]=can(user,'requests:manage')?[]:[user.id],db=await database();
  const status=new URL(request.url).searchParams.get('status');
  if(status){if(!['new','contacted','quoted','closed'].includes(status))throw new HttpError(400,'Statut invalide.');values.push(status);condition+=' AND r.status=$'+values.length;}
  const total=Number((await db.query<{n:string}>('SELECT count(*) AS n FROM requests r WHERE '+condition,values)).rows[0].n);

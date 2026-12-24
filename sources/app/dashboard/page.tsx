@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/auth';
+import {can} from '@/lib/permissions';
 import { database } from '@/db/client';
 import Dashboard from './workspace';
 import type {AdminSummary} from './admin-overview';
@@ -8,10 +9,11 @@ export const dynamic='force-dynamic';
 export default async function Page({searchParams}:{searchParams:Promise<{tab?:string;status?:string;action?:string;fiche?:string}>}){
  const user=await getUser();if(!user)redirect('/connexion');
  const db=await database();
- const content=Number((await db.query<{n:string}>(user.role==='viewer'?"SELECT count(*) AS n FROM fiches WHERE status='published'":'SELECT count(*) AS n FROM fiches')).rows[0].n);
- const condition=user.role==='admin'?'TRUE':user.role==='editor'?'fiche_id IN (SELECT id FROM fiches WHERE author_id=$1)':'user_id=$1';
- const requests=Number((await db.query<{n:string}>('SELECT count(*) AS n FROM requests WHERE '+condition,user.role==='admin'?[]:[user.id])).rows[0].n);
+ const content=Number((await db.query<{n:string}>(!can(user,'content:write')?"SELECT count(*) AS n FROM fiches WHERE status='published'":'SELECT count(*) AS n FROM fiches')).rows[0].n);
+ const condition=can(user,'requests:manage')?'TRUE':user.role==='content_manager'?'FALSE':user.role==='editor'?'fiche_id IN (SELECT id FROM fiches WHERE author_id=$1)':'user_id=$1';
+ const requests=Number((await db.query<{n:string}>('SELECT count(*) AS n FROM requests WHERE '+condition,can(user,'requests:manage')||user.role==='content_manager'?[]:[user.id])).rows[0].n);
  const users=user.role==='admin'?Number((await db.query<{n:string}>('SELECT count(*) AS n FROM users')).rows[0].n):null;
+ const subscriptions=can(user,'subscriptions:manage')?Number((await db.query<{n:string}>('SELECT count(*) AS n FROM subscriptions')).rows[0].n):null;
  let summary:AdminSummary|undefined;
  if(user.role==='admin'){
   const [states,metrics,recent]=await Promise.all([
@@ -22,5 +24,5 @@ export default async function Page({searchParams}:{searchParams:Promise<{tab?:st
   summary={states:Object.fromEntries(states.rows.map(s=>[s.status,Number(s.n)])),newRequests:Number(metrics.rows[0].new_requests),activeUsers:Number(metrics.rows[0].active_users),media:Number(metrics.rows[0].media),recent:recent.rows.map(r=>({...r,updated_at:new Date(r.updated_at).toISOString()}))};
  }
  const params=await searchParams;
- return <Dashboard user={user} tab={params.tab||'overview'} filters={params} stats={{content,requests,users}} summary={summary}/>;
+ return <Dashboard user={user} tab={params.tab||'overview'} filters={params} stats={{content,requests,users,subscriptions}} summary={summary}/>;
 }

@@ -1,11 +1,10 @@
 import type {HeroContent} from '@/components/section-hero';
 
-const generated='Illustration générée par IA';
 const anapi='Photographie · Document touristique ANAPI';
 export const careerHeroes:Record<string,HeroContent>={
  mines:{title:'Les mines, au cœur des savoir-faire.',description:'De la géologie aux opérations de terrain, découvrez les métiers qui explorent, transforment et valorisent les ressources du sous-sol.',image:'/images/metier.webp',alt:'Engins au travail dans une carrière près de Goma',eyebrow:'LES MÉTIERS · MINES',credit:'Carrière près de Goma · MONUSCO / Abel Kavanagh'},
- agriculture:{title:'Cultiver la terre. Faire grandir demain.',description:'Des premières semences à la récolte, rencontrez les savoir-faire qui nourrissent les communautés et prennent soin des cultures.',image:'/images/hero-agriculture.webp',alt:'Une agronome et un agriculteur observent leurs cultures',eyebrow:'LES MÉTIERS · AGRICULTURE',credit:generated},
- btp:{title:'Imaginer, bâtir, transformer.',description:'Du dessin des plans au chantier, explorez les métiers qui construisent les maisons, les routes et les lieux de vie.',image:'/images/hero-btp.webp',alt:'Deux professionnels du bâtiment examinent des plans sur un chantier',eyebrow:'LES MÉTIERS · BTP',credit:generated},
+ agriculture:{title:'Cultiver la terre. Faire grandir demain.',description:'Des premières semences à la récolte, rencontrez les savoir-faire qui nourrissent les communautés et prennent soin des cultures.',image:'/images/anapi/jardin-kisantu.jpeg',alt:'Végétation du jardin botanique de Kisantu',eyebrow:'LES MÉTIERS · AGRICULTURE',credit:'Photographie de contexte · Jardin botanique de Kisantu · ANAPI'},
+ btp:{title:'Imaginer, bâtir, transformer.',description:'Du dessin des plans au chantier, explorez les métiers qui construisent les maisons, les routes et les lieux de vie.',image:'/images/metier.webp',alt:'Engins au travail dans une carrière près de Goma',eyebrow:'LES MÉTIERS · BTP',credit:'Photographie de contexte · Carrière près de Goma · MONUSCO / Abel Kavanagh'},
  tourisme:{title:'Accueillir. Guider. Émerveiller.',description:'Faire découvrir un paysage, raconter un lieu, accueillir un voyageur : explorez les métiers du tourisme et de l’hospitalité.',image:'/images/anapi/zongo.jpeg',alt:'Les chutes de Zongo au milieu de la végétation',eyebrow:'LES MÉTIERS · TOURISME',credit:anapi},
  environnement:{title:'Comprendre le vivant. Préserver demain.',description:'Forêts, eau, biodiversité : découvrez les métiers qui observent les milieux naturels et participent à leur préservation.',image:'/images/anapi/mangroves.jpeg',alt:'Paysage de mangroves en RDC',eyebrow:'LES MÉTIERS · ENVIRONNEMENT',credit:anapi},
 };

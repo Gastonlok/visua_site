@@ -13,7 +13,7 @@ export type MediaAsset={
  url:string;
  previewUrl:string;
  createdAt:string;
- createdBy:string|null;
+ canDelete?:boolean;createdBy:string|null;
 };
 
 export const acceptedMediaTypes:Record<string,{kind:MediaAssetKind;maximum:number}>={

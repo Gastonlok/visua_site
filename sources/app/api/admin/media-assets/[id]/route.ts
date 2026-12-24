@@ -2,14 +2,14 @@ import {database} from '@/db/client';
 import {audit} from '@/db/repository';
 import {getUser} from '@/lib/auth';
 import {siteUrl} from '@/lib/config';
-import {demand,HttpError,type User} from '@/lib/permissions';
+import {can,demand,HttpError,type User} from '@/lib/permissions';
 import {apiError,jsonBody} from '@/lib/security';
 
 export const runtime='nodejs';
 const identifier=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type UploadRow={id:string;mime_type:string;byte_size:number;chunk_size:number;chunk_count:number;status:string;created_by:string|null};
 
-function owned(row:UploadRow,user:User){if(user.role!=='admin'&&row.created_by!==user.id)throw new HttpError(403,'Vous ne pouvez gérer que vos propres fichiers.');}
+function owned(row:UploadRow,user:User){if(!can(user,'content:delete')&&row.created_by!==user.id)throw new HttpError(403,'Vous ne pouvez gérer que vos propres fichiers.');}
 async function exactBody(request:Request,expected:number){
  const reader=request.body?.getReader();if(!reader)throw new HttpError(400,'Morceau manquant.');const chunks:Uint8Array[]=[];let size=0;
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>expected){await reader.cancel();throw new HttpError(413,'Morceau trop volumineux.')}chunks.push(value)}}finally{reader.releaseLock()}
@@ -61,6 +61,8 @@ export async function DELETE(request:Request,{params}:{params:Promise<{id:string
   if(!row)throw new HttpError(404,'Fichier introuvable.');owned(row,user);
   const url='/media-files/'+id,attachment=JSON.stringify({attachments:[{assetId:id}]});
   const used=await tx.query('SELECT fiche_id AS id FROM media WHERE url=$1 UNION ALL SELECT id FROM fiches WHERE metadata @> $2::jsonb LIMIT 1',[url,attachment]);
+  const pageUse=await tx.query('SELECT slot FROM page_visuals WHERE media_id=$1 LIMIT 1',[id]);
+  if(pageUse.rowCount)throw new HttpError(409,'Remplacez d’abord cette vidéo dans les visuels des pages qui l’utilisent.');
   if(used.rowCount)throw new HttpError(409,'Retirez d’abord ce fichier des fiches qui l’utilisent.');
   await tx.query('DELETE FROM media_assets WHERE id=$1',[id]);await audit(tx,user.id,'media:delete',id);
  });

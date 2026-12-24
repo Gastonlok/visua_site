@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {prepareImageUpload} from '../lib/prepare-image-upload.ts';
+const file=(size,type='image/png')=>Object.assign(new Blob([new Uint8Array(size)],{type}),{name:'photo.png'});
+let closed=0,drawn=[],outputs=[],calls=0;
+globalThis.createImageBitmap=async()=>({width:6000,height:4000,close:()=>closed++});
+globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({drawImage:(_image,_x,_y,w,h)=>drawn.push([w,h])}),toBlob:callback=>{calls++;callback(outputs.shift())}})};
+const small=file(500);assert.equal(await prepareImageUpload(small),small);assert.equal(closed,1);
+outputs=[file(500_000,'image/webp')];
+const large=file(12_000_000);const optimized=await prepareImageUpload(large);
+assert.equal(optimized.type,'image/webp');assert.equal(optimized.size,500_000);assert.deepEqual(drawn.at(-1),[2400,1600]);assert.equal(closed,2);
+outputs=[file(4_000_000,'image/webp'),file(2_000_000,'image/webp')];
+assert.equal((await prepareImageUpload(large)).size,2_000_000);assert.deepEqual(drawn.at(-1),[1800,1200]);assert.equal(closed,3);
+outputs=[null];await assert.rejects(()=>prepareImageUpload(large),/Optimisation/);assert.equal(closed,4);
+assert.equal(calls,4);
+console.log('PASS: 12 MB image accepted, optimized upload, adaptive resizing, small-file preservation and cleanup.');

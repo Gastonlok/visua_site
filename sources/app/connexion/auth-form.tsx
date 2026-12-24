@@ -1,15 +1,18 @@
 'use client';
+import {SectionHero} from '@/components/section-hero';
+import {useLocale} from '@/components/language-provider';
 import SafeForm from '@/components/safe-form';
 import { useState } from 'react';
 import Link from '@/components/site-link';
 export default function AuthForm({register=false}:{register?:boolean}){
+ const locale=useLocale();
  const [error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function submit(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setError('');setBusy(true);const data=Object.fromEntries(new FormData(event.currentTarget));
   try{const r=await fetch('/api/auth/'+(register?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error);window.location.assign('/dashboard')}
   catch(error){setError(error instanceof Error?error.message:'Connexion impossible.');setBusy(false)}
  }
- return <main id="main" className="page-main auth-page"><div><span className="eyebrow">VOTRE ESPACE VISUAA</span><h1>{register?'Créer mon compte':'Heureux de vous retrouver.'}</h1><p>{register?'Retrouvez les demandes envoyées depuis votre compte.':'Connectez-vous pour accéder à vos demandes et aux actions de votre rôle.'}</p></div>
+ return <main id="main" className="page-main auth-page"><SectionHero locale={locale} slot={register?'page.register':'page.login'} eyebrow="VOTRE ESPACE VISUAA" title={register?'Créer mon compte':'Heureux de vous retrouver.'} description={register?'Retrouvez les demandes envoyées depuis votre compte.':'Connectez-vous pour accéder à vos demandes et aux actions de votre rôle.'} image="/images/hero.webp" alt="La rivière Lukenie au milieu de la forêt en RDC" credit="Rivière Lukenie · Valerius Tygart"/>
  <SafeForm className="form-card" onSubmit={submit}>
  {register&&<label>Nom<input name="name" required minLength={2} maxLength={100} autoComplete="name"/></label>}
  <label>Adresse e-mail<input name="email" type="email" required maxLength={200} autoComplete="email"/></label>

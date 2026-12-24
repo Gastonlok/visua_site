@@ -72,5 +72,37 @@
       2112
     ],
     "changes": "Downloaded unchanged."
+  },
+  {
+    "file": "students-kinshasa.webp",
+    "title": "Rencontre étudiante — Université protestante au Congo",
+    "location": "Kinshasa, République démocratique du Congo",
+    "author": "Wouter / The EITI",
+    "date": "2015-04-17",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:EITI_students_meeting_Universit%C3%A9_protestante_au_Congo_(17174658411).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/EITI_students_meeting_Universit%C3%A9_protestante_au_Congo_%2817174658411%29.jpg",
+    "dimensions": [
+      2048,
+      1536
+    ],
+    "changes": "Redimensionnement, compression WebP et recadrage d’affichage. Aucun témoignage attribué aux participants."
+  },
+  {
+    "file": "student-kinshasa.webp",
+    "title": "Prise de parole lors de la rencontre étudiante EITI",
+    "location": "Université protestante au Congo, Kinshasa, République démocratique du Congo",
+    "author": "Wouter / The EITI",
+    "date": "2015-04-17",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:EITI_students_meeting,_Universit%C3%A9_protestante_au_Congo_(16987737460).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/EITI_students_meeting%2C_Universit%C3%A9_protestante_au_Congo_%2816987737460%29.jpg",
+    "dimensions": [
+      1365,
+      2048
+    ],
+    "changes": "Redimensionnement, compression WebP et recadrage d’affichage. Aucun témoignage attribué au participant."
   }
 ]

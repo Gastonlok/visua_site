@@ -1,53 +1,59 @@
-# Administration
+﻿# Administration VISUAA
 
-## Accéder à son espace
+Se connecter sur `/connexion`, puis ouvrir `/dashboard`. Chaque compte dispose de ses propres rubriques. Les permissions sont contrôlées côté serveur pour chaque lecture et modification.
 
-Se connecter via /connexion, puis /dashboard. Chaque compte dispose d'une navigation adaptée à son rôle. Les API contrôlent séparément les permissions ; masquer un bouton n'est pas une mesure d'autorisation.
+## Créer des sous-administrateurs
 
-## Fiches
+Dans **Utilisateurs et rôles**, renseigner le nom, l’adresse e-mail, un mot de passe initial de 12 caractères minimum et le rôle, puis créer le compte.
 
-Créer une fiche dans « Fiches et médias ». Choisir métier, territoire, projet ou démonstration. Le slug est fixé dès le premier enregistrement pour préserver les liens. Compléter titre, résumé, contenu, lieu, domaine ou provinces, compétences et sources.
+| Rôle | Accès |
+| --- | --- |
+| Administrateur principal | Tous les outils, création des comptes, modification des rôles, paramètres et journal d’activité. |
+| Abonnements et assistance | Suivi administratif des abonnements et traitement de toutes les demandes d’information, d’aide, de démonstration ou de devis. |
+| Contenus et médias | Gestion et publication des fiches, import et gestion des vidéos/documents, modification des visuels des pages. Aucun accès aux abonnements, demandes ou comptes. |
+| Éditeur | Préparation des brouillons, soumission pour vérification et demandes liées à ses fiches. |
+| Client / consultation | Catalogue public et demandes envoyées pendant sa connexion. |
 
-L'éditeur enregistre un brouillon et le soumet « À vérifier ». L'administrateur le passe « Vérifié », puis « Publié ». La publication exige une alternative textuelle pour les médias et les crédits des fichiers. Pour un contenu réel, les droits doivent être confirmés. Le badge pilote reste explicite pour une démonstration.
+Le rôle proposé par défaut à la création est Client / consultation. Transmettre les accès au destinataire par un canal sûr ; aucun e-mail automatique n’est envoyé. Le titulaire peut changer son mot de passe dans **Mon compte**.
 
-Les éditeurs ne modifient pas une fiche déjà vérifiée, publiée ou archivée. L'administrateur peut retourner un contenu vérifié en brouillon ou archiver une publication. L'archivage supprime la visibilité publique sans supprimer l'historique. Seul un brouillon peut être supprimé définitivement ; ses médias et points sont supprimés avec lui.
+L’administrateur peut modifier un rôle, désactiver un compte ou réinitialiser son mot de passe. Ces modifications révoquent les sessions existantes. Le dernier administrateur actif ne peut pas être désactivé ou rétrogradé. Un administrateur ne peut pas supprimer son propre compte.
 
-Un conflit de version renvoie un message demandant un rechargement. Copier les changements non enregistrés avant de recharger.
+## Abonnements
 
-## Médias et points d'intérêt
+**Abonnements → Ajouter un abonnement** : renseigner le client, son e-mail, son organisation, l’offre convenue, les dates, le statut et les notes. Les statuts sont À confirmer, Actif, Suspendu, Terminé et Annulé. Les enregistrements se recherchent et se filtrent ; une échéance dépassée est signalée.
 
-Fournir une image locale du dossier public ou une URL HTTPS, son texte alternatif, ses crédits et sa source. Les panoramas et vidéos 360° doivent être équirectangulaires (2:1). L'hébergement doit autoriser le chargement depuis le site, notamment CORS pour les textures 360°.
+Le suivi est administratif : aucun encaissement, renouvellement automatique, e-mail ou changement des droits d’accès au catalogue n’est déclenché. Le responsable met le statut à jour selon l’accord conclu avec le client. La suppression d’un abonnement enlève ses informations de suivi ; le journal conserve l’action et l’identifiant sans recopier les coordonnées ni les notes.
 
-Les points sont ordonnés selon leur position dans le formulaire : titre, description, angle horizontal entre −180 et 180, vertical entre −80 et 80. L'alternative textuelle reste accessible même si la 3D échoue.
+## Demandes et assistance
 
-Les médias ne sont pas téléversés par l'administration : ils sont référencés par URL. Aucun hébergement vidéo payant n'est configuré.
+Le profil Abonnements et assistance et l’administrateur principal peuvent lire toutes les demandes, changer leur statut (Nouvelle, Contactée, Devis, Clôturée) et supprimer leurs données. Le formulaire public accepte notamment les demandes d’information et d’aide. Les réponses se font par le canal choisi par l’équipe ; aucun message automatique n’est envoyé par le tableau de bord.
 
-## Demandes
+Les éditeurs ne voient que les demandes liées aux fiches dont ils sont auteurs. Les clients ne voient que leurs demandes envoyées pendant leur connexion. Une demande anonyme n’est pas automatiquement rattachée après inscription.
 
-Les administrateurs voient toutes les demandes, par pages de 20. États : nouvelle, contactée, devis, clôturée. La suppression enlève coordonnées et message, et conserve uniquement l'action dans le journal.
+## Remplacer les visuels des pages
 
-Les éditeurs voient les demandes liées aux fiches dont ils sont auteurs. Les clients voient les demandes envoyées pendant leur connexion. Une demande anonyme n'est pas automatiquement rattachée après inscription.
+Dans **Visuels des pages** :
 
-Aucun e-mail n'est envoyé : organiser une consultation régulière du tableau de bord.
+1. Choisir la page et l’emplacement : bannière principale, univers tourisme, métiers, cartes de découverte, etc.
+2. Choisir **Image** ou **Vidéo animée**. Importer une image ou ouvrir la médiathèque pour importer/sélectionner une vidéo.
+3. Pour une vidéo, conserver ou importer une image de couverture.
+4. Compléter la description accessible, le crédit/auteur et éventuellement la source HTTPS. Confirmer les droits de diffusion.
+5. Vérifier l’aperçu, puis cliquer **Publier ce visuel**. Le lien **Ouvrir la page** permet de vérifier le résultat ; actualiser une page déjà ouverte.
 
-## Utilisateurs
+L’éditeur couvre les visuels de l’accueil, les bannières du tourisme et des métiers (avec leurs catégories), le catalogue, les expériences, l’actualité, les organisations, les offres, le contact, l’aide, la page À propos, les espaces enfants, les pages d’information, la connexion et l’inscription. Les bannières occupent toute la largeur, avec un texte superposé au visuel comme sur l’accueil. Les images et médias propres à une fiche se modifient dans **Fiches du catalogue**.
 
-L'administrateur crée les comptes, attribue les rôles, désactive les accès et réinitialise manuellement les mots de passe après vérification de l'identité. Transmettre les accès par un canal sûr. Les mises à jour de rôle/statut/mot de passe révoquent les sessions.
+Les vidéos sont muettes, en boucle, avec un bouton pause. Elles se mettent en pause hors écran et lorsque l’onglet est masqué. La préférence de réduction des animations et l’économie de données conservent la couverture sans téléchargement automatique. En cas d’échec de lecture, la couverture reste affichée.
 
-Le dernier administrateur actif ne peut être désactivé ni rétrogradé. La suppression de son propre compte doit être effectuée par un autre administrateur. Supprimer un utilisateur efface ses sessions et demandes liées ; ses fiches restent dans l'équipe.
+**Restaurer le visuel d’origine** remet le média initial pour cet emplacement. Une vidéo utilisée dans une page ou une fiche ne peut pas être supprimée de la médiathèque avant son remplacement. Les modifications concurrentes sont refusées avec un message de rechargement.
 
-## Paramètres et audit
+## Médiathèque et fiches
 
-Les paramètres exposent le nom de marque, le titre et la description SEO par défaut, ainsi que les redirections d'anciens chemins. La destination doit être une page publique ou une fiche publiée. Les routes applicatives réservées ne peuvent être remplacées.
+Les images JPEG, PNG, WebP ou AVIF sont optimisées à l’import. La médiathèque accepte les vidéos MP4/WebM jusqu’à 100 Mo et les documents PDF jusqu’à 15 Mo. Les vidéos sont importées par morceaux et stockées dans la base existante. Une vidéo non publiée reste accessible uniquement aux comptes autorisés à gérer les contenus. Aucun service de diffusion vidéo payant n’est ajouté.
 
-SITE_URL, DATABASE_URL, AUTH_SECRET et l'ouverture publique restent des variables d'environnement, non éditables depuis l'interface. Le journal affiche date, acteur, action et cible sans copie des messages ni mots de passe.
+Dans **Fiches du catalogue**, créer un métier, un territoire, un projet ou une démonstration. L’adresse de la fiche est fixée au premier enregistrement. Le parcours est Brouillon → À vérifier → Vérifié → Publié. L’administrateur principal et le responsable Contenus et médias peuvent publier, modifier les publications et archiver. L’éditeur travaille uniquement sur les brouillons et contenus à vérifier. Seuls les brouillons peuvent être supprimés définitivement.
 
-## Tableau de bord de gestion
+Pour les contenus réels, les droits, crédits, sources et alternatives textuelles sont nécessaires à la publication selon le type de média. Les panoramas et vidéos 360° utilisent le format équirectangulaire ; une vidéo animée de bannière est une vidéo classique.
 
-L’espace /dashboard dispose de sa propre navigation : le menu et le pied de page publics ne sont pas rendus sur cette route. Le lien « Ouvrir le site » permet de consulter le front public dans un nouvel onglet.
+## Paramètres et journal
 
-La vue administrateur regroupe les totaux, les états de publication, les demandes nouvelles, les comptes actifs, les médias enregistrés et les six dernières fiches modifiées. Les cartes ouvrent les listes filtrées ou la fiche concernée. « Créer une fiche » ouvre directement le formulaire.
-
-Les fiches se filtrent par texte, auteur, état et type. « Médias et panoramas » montre les fiches possédant une image ou un média et donne accès à leurs adresses, crédits, alternatives et points d’intérêt. Ce panneau ne fournit pas un service de téléversement ou de stockage supplémentaire. Les demandes se filtrent par statut côté serveur, avec les mêmes restrictions par rôle que la liste complète.
-
-Validation : connexion réelle au tableau de bord, absence des éléments publics, raccourcis, rubriques, filtres, affichage mobile et maintien du menu sur le site public vérifiés dans Edge. Les 30 tests d’intégration passent, avec vérification du filtrage des demandes et de leur confidentialité entre comptes.
+Les paramètres SEO, le nom de marque, les redirections et le journal sont réservés à l’administrateur principal. Les secrets et réglages de déploiement restent dans les variables d’environnement. Le journal conserve l’acteur, l’action et la cible, sans mots de passe ni copie des messages clients.

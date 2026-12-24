@@ -1,6 +1,7 @@
-import { pgTable, pgEnum, text, integer, timestamp, jsonb, index, uniqueIndex, real, customType, primaryKey } from 'drizzle-orm/pg-core';
+import {sql} from 'drizzle-orm';
+import { check, pgTable, pgEnum, date as pgDate, text, integer, timestamp, jsonb, index, uniqueIndex, real, customType, primaryKey } from 'drizzle-orm/pg-core';
 import type { Experience } from '../lib/models';
-export const userRole = pgEnum('user_role', ['admin', 'editor', 'viewer']);
+export const userRole = pgEnum('user_role', ['admin', 'support', 'content_manager', 'editor', 'viewer']);
 export const userStatus = pgEnum('user_status', ['active', 'disabled']);
 export const ficheStatus = pgEnum('fiche_status', ['draft', 'review', 'verified', 'published', 'archived']);
 export const ficheType = pgEnum('fiche_type', ['metier', 'destination', 'demo', 'projet']);
@@ -62,3 +63,33 @@ export const auditLog = pgTable('audit_log', {
 });
 export const settings = pgTable('settings', { key: text('key').primaryKey(), value: jsonb('value').notNull(), updatedAt: date('updated_at') });
 export const rateLimits = pgTable('rate_limits', { key: text('key').primaryKey(), count: integer('count').notNull(), expiresAt: date('expires_at') });
+
+export const subscriptions=pgTable('subscriptions',{
+ id:text('id').primaryKey(),name:text('name').notNull(),email:text('email').notNull(),organization:text('organization').notNull().default(''),
+ offer:text('offer').notNull(),startsOn:pgDate('starts_on').notNull(),endsOn:pgDate('ends_on'),status:text('status').notNull().default('active'),notes:text('notes').notNull().default(''),
+ version:integer('version').notNull().default(1),createdBy:text('created_by').references(()=>users.id,{onDelete:'set null'}),createdAt:date('created_at'),updatedAt:date('updated_at'),
+},t=>[index('subscriptions_status_end').on(t.status,t.endsOn),check('subscriptions_status_check',sql`${t.status} IN ('pending','active','paused','ended','cancelled')`),check('subscriptions_dates_check',sql`${t.endsOn} IS NULL OR ${t.endsOn} >= ${t.startsOn}`)]);
+export const pageVisuals=pgTable('page_visuals',{
+ slot:text('slot').primaryKey(),value:jsonb('value'),version:integer('version').notNull().default(1),
+ mediaId:text('media_id').references(()=>mediaAssets.id,{onDelete:'restrict'}),imageId:text('image_id').references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ updatedBy:text('updated_by').references(()=>users.id,{onDelete:'set null'}),updatedAt:date('updated_at'),
+},t=>[index('page_visuals_media').on(t.mediaId),index('page_visuals_image').on(t.imageId)]);
+
+export const newsArticles = pgTable('news_articles', {
+ id: text('id').primaryKey(),
+ title: text('title').notNull(),
+ topic: text('topic').notNull(),
+ summary: text('summary').notNull().default(''),
+ body: text('body').notNull().default(''),
+ imageId: text('image_id').references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ imageAlt: text('image_alt').notNull().default(''),
+ imageCredit: text('image_credit').notNull().default(''),
+ publishedAt: timestamp('published_at',{withTimezone:true,mode:'string'}),
+ updatedAt: date('updated_at'),
+ updatedBy: text('updated_by').references(()=>users.id,{onDelete:'set null'}),
+ version: integer('version').notNull().default(1),
+}, t=>[
+ check('news_topic',sql`${t.topic} IN ('visua','metiers','territoires')`),
+ index('news_published').on(t.publishedAt),
+ index('news_image').on(t.imageId),
+]);
