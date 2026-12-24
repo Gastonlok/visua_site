@@ -1,4 +1,4 @@
-/* VISUAA administration: the public palette, adapted for daily content work. */
+/* VISUA administration: the public palette, adapted for daily content work. */
 body:has(.workspace){
  --paper:#f5f7fa;--charcoal:#1c2b33;--copper:#0064e0;--yellow:#dceaff;--green:#0064e0;--slate:#344854;--ink:#1c2b33;--warm-muted:#52636e;--rule:#dce2e6;
  --background:var(--paper);--foreground:var(--ink);--primary:var(--copper);--primary-foreground:#fff;--secondary:#edf2f7;--secondary-foreground:var(--ink);--muted:#edf2f7;--muted-foreground:var(--warm-muted);--accent:#edf2f7;--accent-foreground:var(--ink);--border:var(--rule);--input:var(--rule);--ring:var(--copper);--visua-blue:var(--slate);--visua-cyan:var(--copper);
@@ -163,7 +163,7 @@ body:has(.workspace){
  .workspace .stats-grid{grid-template-columns:1fr}
 }
 
-/* Shared VISUAA product language, tuned for the existing admin workflows. */
+/* Shared VISUA product language, tuned for the existing admin workflows. */
 .workspace :is(h1,h2,h3){font-family:var(--font-sans);font-weight:400;letter-spacing:-.035em}
 .workspace .btn{border-radius:100px}
 .workspace .workspace-nav{background:#fff;color:#1c2b33;border-right:1px solid #e1e7ec}

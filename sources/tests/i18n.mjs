@@ -12,3 +12,6 @@ await test('static page titles and descriptions use the VISUA brand and have Eng
  for(const file of globSync('app/**/page.tsx'))for(const m of readFileSync(file,'utf8').matchAll(call)){pages++;for(const value of [m[2]??m[3],m[4]??m[5]]){assert.ok(!value.includes('VISUAA'),m[1]+': '+value);assert.notEqual(t(value,'en'),value,m[1]+': '+value)}}
  assert.ok(pages>=10,'pages found: '+pages);
 });
+await test('catalogue entries have distinct English titles and use the VISUA brand',()=>{
+ const titles=new Map();for(const e of seed){const title=t(e.title,'en');assert.ok(!titles.has(title),title+': '+titles.get(title)+' / '+e.id);titles.set(title,e.id);for(const value of [e.title,e.description,e.body])assert.ok(!t(value,'en').includes('VISUAA')&&!value.includes('VISUAA'),e.id)}
+});

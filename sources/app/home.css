@@ -1,4 +1,4 @@
-/* VISUAA — immersive product design, inspired by the visual rhythm of Meta Quest. */
+/* VISUA — immersive product design, inspired by the visual rhythm of Meta Quest. */
 body:has(.editorial-header){
  --paper:#fff;--charcoal:#1c2b33;--copper:#0064e0;--yellow:#dceaff;--green:#0064e0;--slate:#344854;--ink:#1c2b33;--warm-muted:#52636e;--rule:#dce2e6;
  --background:#fff;--foreground:var(--ink);--primary:#0064e0;--primary-foreground:#fff;--secondary:#f1f4f7;--secondary-foreground:var(--ink);--muted:#f1f4f7;--muted-foreground:var(--warm-muted);--accent:#e8f1ff;--accent-foreground:var(--ink);--border:var(--rule);--input:var(--rule);--ring:#0064e0;--visua-blue:#0064e0;--visua-cyan:#0064e0;
