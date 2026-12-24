@@ -7,7 +7,7 @@ export const settingsInput=z.object({
  redirects:z.array(z.object({source:z.string().regex(/^\/[a-zA-Z0-9/_-]+$/).max(300),destination:z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).max(300)})).max(200),
 });
 export type SiteSettings=z.infer<typeof settingsInput>;
-export const defaultSettings: SiteSettings={brand:'VISUAA',seoTitle:'VISUAA — Métiers & territoires de la RDC',seoDescription:'Découvrez les métiers et les territoires de la RDC. Explorez des fiches documentées, essayez le panorama 360° et préparez une démonstration.',redirects:[]};
+export const defaultSettings: SiteSettings={brand:'VISUA',seoTitle:'VISUA — Métiers & territoires de la RDC',seoDescription:'Découvrez les métiers et les territoires de la RDC. Explorez des fiches documentées, essayez le panorama 360° et préparez une démonstration.',redirects:[]};
 const readSettings=publicCache('settings',async()=>(await (await database()).query<{value:unknown}>("SELECT value FROM settings WHERE key='site'")).rows[0]??null);
 export async function getSettings():Promise<SiteSettings> {
  try {const row=await readSettings();return row?settingsInput.parse(row.value):defaultSettings;}

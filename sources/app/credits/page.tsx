@@ -6,7 +6,7 @@ import {translateNode} from '@/lib/i18n/tree';
 import {getLocale} from '@/lib/i18n/server';
 import credits from '@/lib/credits.json';
 
-export async function generateMetadata(){return pageMetadata('/credits', 'Crédits des médias', 'Consultez les auteurs, sources et licences des photographies et panoramas présentés par VISUAA.', await getLocale())}
+export async function generateMetadata(){return pageMetadata('/credits', 'Crédits des médias', 'Consultez les auteurs, sources et licences des photographies et panoramas présentés par VISUA.', await getLocale())}
 export default async function Page(){
  const locale=await getLocale();
  return translateNode(<main id="main" className="page-main prose">

@@ -21,7 +21,7 @@ const sections:{label:string;href:string;icon:LucideIcon;description:string;item
  {label:'Qui sommes-nous',href:'/qui-sommes-nous',icon:Users,description:'Découvrez notre démarche et construisons la suite ensemble.',items:[{label:'Notre mission',href:'/qui-sommes-nous',icon:Users},{label:'Écoles & entreprises',href:'/organisations',icon:Landmark},{label:'Nos offres',href:'/offres',icon:Compass},{label:'Nous contacter',href:'/contact',icon:ArrowUpRight}]},
 ];
 
-export function Header({brand='VISUAA'}:{brand?:string}){
+export function Header({brand='VISUA'}:{brand?:string}){
  const locale=useLocale(),path=usePathname();
  const sectionLabel=(entry:typeof sections[number])=>locale==='en'&&entry.href==='/'?'Home':entry.label;
  const ready=useSyncExternalStore(subscribeHydration,clientReady,serverReady);
