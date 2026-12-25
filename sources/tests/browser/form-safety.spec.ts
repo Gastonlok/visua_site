@@ -4,8 +4,10 @@ test('sensitive forms cannot submit credentials in URLs without JavaScript',asyn
  const page=await context.newPage();
  for(const path of ['/connexion','/inscription','/contact']){
   await page.goto(path);
-  await expect(page.locator('form')).toHaveAttribute('method','post');
-  await expect(page.locator('form button[type=submit],form button').last()).toBeDisabled();
+  // The header search is a harmless GET form; this one carries the personal data.
+  const form=page.locator('main form');
+  await expect(form).toHaveAttribute('method','post');
+  await expect(form.locator('button').last()).toBeDisabled();
   await expect(page.getByText('JavaScript est nécessaire',{exact:false})).toBeVisible();
   expect(new URL(page.url()).search).toBe('');
  }

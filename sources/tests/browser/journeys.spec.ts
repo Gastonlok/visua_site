@@ -10,11 +10,12 @@ test('public catalogue, fiche, panorama fallback and linked request',async({page
  await expect(page.getByRole('heading',{name:'Alternative textuelle'})).toBeVisible();
  await page.getByRole('button',{name:'Explorer en 360°'}).click();
  await expect(page.getByRole('button',{name:'Recentrer',exact:true})).toBeVisible();
- await page.getByRole('link',{name:'Demander une démonstration',exact:true}).click();
+ await page.getByRole('link',{name:'Réserver une séance',exact:true}).click();
  await expect(page).toHaveURL(/fiche=demo360/);
  await page.getByLabel('Nom',{exact:true}).fill('Visiteur Test');await page.getByLabel('Adresse e-mail',{exact:true}).fill('visitor@example.test');
  await page.getByLabel('Parlez-nous de votre besoin').fill('Une séance de découverte pour notre école.');
- await page.getByRole('checkbox').check();await page.getByRole('button',{name:'Envoyer ma demande'}).click();
+ await page.getByRole('checkbox').check();const sent=page.waitForRequest('**/api/demandes');await page.getByRole('button',{name:'Envoyer ma demande'}).click();
+ expect((await sent).postDataJSON()).toMatchObject({ficheId:'demo360',intent:'demonstration',consent:true});
  await expect(page.getByRole('heading',{name:'Votre demande est enregistrée.'})).toBeVisible();
  expect(errors).toEqual([]);
 });
@@ -62,9 +63,9 @@ test('admin creates, submits, publishes and archives a project',async({page})=>{
 });
 test('mobile navigation, filters, language and public SEO',async({page,request})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- await page.getByRole('button',{name:'Ouvrir le menu'}).click();await page.getByRole('dialog').getByRole('link',{name:'Catalogue',exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir le menu'}).click();await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('button',{name:'Accueil',exact:true}).click();await page.locator('#navigation-panel').getByRole('link',{name:'Toutes les découvertes',exact:true}).click();await expect(page).toHaveURL(/\/catalogue/);
  await page.getByRole('combobox',{name:'Domaine',exact:true}).selectOption('agriculture');await page.getByRole('button',{name:'Filtrer',exact:true}).click();await expect(page.getByRole('status')).toContainText('50');
- await page.getByRole('link',{name:'English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page).toHaveURL(/domaine=agriculture/);
+ await page.locator('.utility-language summary').click();await page.locator('.utility-language').getByRole('link',{name:'English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page).toHaveURL(/domaine=agriculture/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:'test-results/catalogue-mobile.png',fullPage:true});
  const robots=await request.get('/robots.txt');expect(await robots.text()).toContain('Allow: /');
