@@ -6,15 +6,15 @@ import {translateNode} from '@/lib/i18n/tree';
 import type {Locale} from '@/lib/i18n/locale';
 import type {Experience} from '@/lib/models';
 import {documentaryPhotos as photos} from '@/lib/documentary-photos';
-import {DiscoveryStrip} from '@/components/discovery-strip';
+import {QuestionCards} from '@/components/question-cards';
 import {NewsSection} from './news-section';
 import {DestinationGallery} from '@/components/destination-gallery';
-import {homeDiscoveries, destinationPhotos} from '@/lib/home-discoveries';
+import {destinationPhotos} from '@/lib/home-discoveries';
 import {homeCareers, homeTopics} from '@/lib/page-visuals';
+import {questions} from '@/lib/questions';
 
 export function HomePage({items, unavailable, locale}: {items: Experience[]; unavailable: boolean; locale: Locale}) {
  const demo = items.find(item => item.slug === 'premiers-pas-en-360');
- const cards=homeDiscoveries(items,locale);
  return translateNode(<main id="main" className="immersive-home">
   <HomeMotion/>
   <section className="immersive-hero" aria-labelledby="home-title">
@@ -27,7 +27,10 @@ export function HomePage({items, unavailable, locale}: {items: Experience[]; una
    </div>
   </section>
 
-  <DiscoveryStrip cards={cards} locale={locale}/>
+  <section id="selection" className="selection-section" aria-labelledby="selection-title">
+   <div className="selection-heading"><h2 id="selection-title">Notre sélection</h2><Link href="/questions" aria-label="Voir plus de questions">Voir plus</Link></div>
+   <QuestionCards items={questions.slice(0,3)} locale={locale}/>
+  </section>
 
   <section className="home-section universe-section" aria-labelledby="universes-title">
    <div className="home-section-heading" data-reveal><h2 id="universes-title">Deux univers à explorer</h2></div>

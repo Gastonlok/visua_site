@@ -39,30 +39,31 @@ test('tourism and careers have distinct entry points, with mining featured insid
  expect(errors).toEqual([]);
 });
 
-test('visitors can browse a mixed selection and open a filtered career or destination',async({page})=>{
- await page.setViewportSize({width:390,height:844});
+test('our selection asks three questions and leads to sourced answers in both languages',async({page})=>{
  await page.goto('/');
- const strip=page.locator('#videotheque');
- const list=strip.locator('ul');
- const links=list.getByRole('link');
- await expect(links.first()).toHaveAttribute('href','/experiences/parc-virunga');
- await expect(links.nth(1)).toHaveAttribute('href','/experiences/dans-les-pas-du-geologue');
- await strip.getByRole('button',{name:'Découvertes suivantes'}).click();
- await expect.poll(()=>list.evaluate(el=>el.scrollLeft)).toBeGreaterThan(100);
- await strip.getByRole('button',{name:'Métiers',exact:true}).click();
- await expect(links.first()).toHaveAttribute('href','/experiences/dans-les-pas-du-geologue');
- await expect(strip.getByRole('button',{name:'Découvertes précédentes'})).toBeDisabled();
- await expect(list).not.toContainText('Virunga');
- await links.first().focus();
- await page.keyboard.press('Enter');
- await expect(page).toHaveURL(/experiences\/dans-les-pas-du-geologue/);
- await expect(page.locator('h1')).toContainText('Géologue');
+ const section=page.locator('#selection'),cards=section.locator('.question-cards a');
+ await expect(section.getByRole('heading',{level:2})).toHaveText('Notre sélection');
+ await expect(cards).toHaveCount(3);
+ for(const [width,count] of [[1440,3],[390,1]]){
+  await page.setViewportSize({width,height:900});
+  expect(await cards.evaluateAll(items=>items.filter(item=>item.getBoundingClientRect().top===items[0].getBoundingClientRect().top).length)).toBe(count);
+ }
+ await section.getByRole('link',{name:'C’est quoi, le corridor de Lobito ?'}).click();
+ await expect(page).toHaveURL(/\/questions\/corridor-de-lobito$/);
+ await expect(page.getByRole('heading',{level:1})).toHaveText('C’est quoi, le corridor de Lobito ?');
+ await expect(page.locator('.question-sources li')).toHaveCount(3);
+ await expect(page.locator('.question-more a')).toHaveCount(3);
  await page.goto('/?lang=en');
- await strip.getByRole('button',{name:'Tourism',exact:true}).click();
- await expect(list).not.toContainText('geologist');
- await links.first().click();
- await expect(page).toHaveURL(/experiences\/parc-virunga\?lang=en/);
- await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await section.getByRole('link',{name:'See more questions'}).click();
+ await expect(page).toHaveURL(/\/questions\?lang=en/);
+ await expect(page.locator('.question-cards a')).toHaveCount(6);
+ for(const href of await page.locator('.question-cards a').evaluateAll(links=>links.map(link=>link.getAttribute('href')!))){
+  expect(href).toContain('lang=en');
+  const response=await page.request.get(href);expect(response.status(),href).toBe(200);
+  const next=/class="home-button primary" href="([^"]+)"/.exec(await response.text())![1].replaceAll('&amp;','&');
+  expect((await page.request.get(next)).status(),next).toBe(200);
+ }
+ expect((await page.request.get('/questions/inconnue')).status()).toBe(404);
 });
 
 test('tourism filters by place, independently of outdated career parameters',async({page})=>{

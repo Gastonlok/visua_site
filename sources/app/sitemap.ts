@@ -8,6 +8,7 @@ import {hasEnglishVersion,pageUrls} from '@/lib/seo';
 import {catalogueTopics,topicPath} from '@/lib/catalogue-seo';
 import {domainOf} from '@/lib/catalogue-metadata';
 import {categoryOf} from '@/lib/catalogue-groups';
+import {questions,questionUrl} from '@/lib/questions';
 export const dynamic='force-dynamic';
 
 // Next writes sitemap URL strings directly into the XML, including query separators.
@@ -35,6 +36,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  return [
   ...pages.flatMap(path=>entries(path)),
   ...news.map(row=>({...entries(newsUrl(row.id),false)[0],lastModified:row.updated_at})),
+  ...questions.flatMap(question=>entries(questionUrl(question.slug)).map(page=>({...page,lastModified:question.checked,images:[xmlUrl(new URL(question.image,siteUrl()).href)]}))),
   ...topics.flatMap(topic=>entries(topicPath(topic))),
   ...items.flatMap(item=>entries('/experiences/'+item.slug,hasEnglishVersion(item)).map(page=>({
    ...page,lastModified:item.updatedAt,

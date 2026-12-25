@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { siteUrl,isPublic } from './config';
 import { publicPaths } from './settings';
 import type { Experience } from './models';
+import {questionCopy,questionUrl,type Question} from './questions';
 import { t } from './i18n/text';
 import type { Locale } from './i18n/locale';
 const brand='VISUA';
@@ -57,6 +58,12 @@ export function ficheJsonLd(e:Experience,locale:Locale='fr'){
   mainEntityOfPage:{'@type':'WebPage','@id':url,breadcrumb:{'@type':'BreadcrumbList',
    itemListElement:trail.map((entry,i)=>({'@type':'ListItem',position:i+1,...entry}))}},
   ...(e.image?{image:new URL(e.image,siteUrl()).href}:{}),
+  publisher:{'@type':'Organization','@id':pageUrls('/').fr+'#organization',name:brand}};
+}
+export function questionJsonLd(question:Question,locale:Locale='fr'){
+ const copy=questionCopy(question,locale),url=pageUrls(questionUrl(question.slug))[locale];
+ return {'@context':'https://schema.org','@type':'Article',headline:copy.title,description:copy.answer,url,mainEntityOfPage:url,
+  inLanguage:locale,dateModified:question.checked,image:new URL(question.image,siteUrl()).href,
   publisher:{'@type':'Organization','@id':pageUrls('/').fr+'#organization',name:brand}};
 }
 export function safeJsonLd(value:unknown){return JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}

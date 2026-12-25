@@ -40,6 +40,7 @@ export const visualSlots:VisualSlot[]=[
  ...Object.entries(careerHeroes).map(([key,h])=>slot('career.'+key,'Métiers',h.eyebrow||key,'/metiers?domaine='+key,{url:h.image,alt:h.alt,credit:h.credit})),
  ...Object.entries(territoryHeroes).map(([key,h])=>slot('territory.'+key,'Tourisme',h.eyebrow||key,'/destinations?famille='+key,{url:h.image,alt:h.alt,credit:h.credit})),
  slot('page.actualite','Actualité','Bannière générale','/actualite',city),slot('news.careers','Actualité','Métiers','/actualite?theme=metiers',quarry),slot('news.places','Actualité','Territoires','/actualite?theme=territoires',river),
+ slot('page.questions','Notre sélection','Bannière','/questions',city),
  slot('page.organisations','Organisations','Bannière','/organisations',students),slot('page.offres','Offres','Bannière','/offres',students),slot('page.contact','Contact','Bannière','/contact',city),slot('page.ressources','Aide','Bannière','/ressources',panorama),slot('page.about','À propos','Bannière','/qui-sommes-nous',city),
  slot('page.legal','Mentions légales','Bannière','/mentions-legales',city),slot('page.privacy','Confidentialité','Bannière','/confidentialite',river),slot('page.cookies','Cookies','Bannière','/cookies',river),
  slot('page.accessibility','Accessibilité','Bannière','/accessibilite',panorama),slot('page.credits','Crédits','Bannière','/credits',city),

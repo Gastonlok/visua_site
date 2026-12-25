@@ -104,5 +104,49 @@
       2048
     ],
     "changes": "Redimensionnement, compression WebP et recadrage d’affichage. Aucun témoignage attribué au participant."
+  },
+  {
+    "file": "lobito.webp",
+    "title": "Porto do Lobito - Angola 2015",
+    "location": "Lobito, Angola",
+    "author": "David Stanley",
+    "date": "2015-04-07",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Porto_do_Lobito_-_Angola_2015.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  {
+    "file": "cobalt.webp",
+    "title": "Heterogenite Bruxelles 15 09 2013",
+    "location": "Muséum des Sciences naturelles, Bruxelles ; minerai du Congo",
+    "author": "Vassil",
+    "date": "2013-09-15",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Heterogenite_Bruxelles_15_09_2013.jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  {
+    "file": "okapi.webp",
+    "title": "Okapi (Okapia johnstoni)",
+    "location": "Parc animalier",
+    "author": "k7hpn",
+    "date": "2024-10-21",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Okapi_(Okapia_johnstoni).jpg",
+    "changes": "Resized and converted to WebP."
+  },
+  {
+    "file": "fleuve.webp",
+    "title": "Le fleuve Congo, 26 novembre 2014",
+    "location": "Kinshasa, République démocratique du Congo",
+    "author": "MONUSCO / Abel Kavanagh",
+    "date": "2014-11-26",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:26_novembre_2014._Kinshasa,_RD_Congo._Le_fleuve_Congo_(4_700_km_de_longueur_et_un_d%C3%A9bit_de_41_000_m%C2%B3-s)._(16964181555).jpg",
+    "changes": "Resized and converted to WebP."
   }
 ]
