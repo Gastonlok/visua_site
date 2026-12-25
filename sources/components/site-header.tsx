@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
-import {ArrowUpRight,BriefcaseBusiness,ChevronDown,Compass,Globe2,HardHat,Home,Landmark,Leaf,Menu,Newspaper,Pickaxe,Sprout,Users,Waves,X,Smile,type LucideIcon} from 'lucide-react';
+import {ArrowUpRight,BriefcaseBusiness,ChevronDown,Compass,Globe2,HardHat,Home,Landmark,Leaf,LibraryBig,Menu,Newspaper,Pickaxe,Sprout,Users,Waves,X,Smile,type LucideIcon} from 'lucide-react';
 import Link from './site-link';
 import {VisuaLogo} from './visua-logo';
 import {HeaderUtilities} from './header-utilities';
@@ -14,7 +14,7 @@ const subscribeHydration=()=>()=>{};
 const clientReady=()=>true;
 const serverReady=()=>false;
 const sections:{label:string;href:string;icon:LucideIcon;description:string;items:Entry[]}[]=[
- {label:'Accueil',href:'/',icon:Home,description:'Un métier, un territoire, une nouvelle perspective.',items:[{label:'Découvrir VISUA',href:'/',icon:Home},{label:'Toutes les découvertes',href:'/catalogue',icon:Compass},{label:'Aide & confort VR',href:'/ressources',icon:Globe2}]},
+ {label:'Accueil',href:'/',icon:Home,description:'Un métier, un territoire, une nouvelle perspective.',items:[{label:'Découvrir VISUA',href:'/',icon:Home},{label:'Toutes les découvertes',href:'/catalogue',icon:Compass},{label:'Bibliothèque',href:'/bibliotheque',icon:LibraryBig},{label:'Aide & confort VR',href:'/ressources',icon:Globe2}]},
  {label:'Le tourisme',href:'/destinations',icon:Globe2,description:'Partez à la rencontre des paysages et des cultures de la RDC.',items:[{label:'Parcs et réserves',href:'/destinations?famille=parcs-reserves',icon:Leaf},{label:'Jardins botaniques',href:'/destinations?famille=jardins',icon:Sprout},{label:'Eaux et paysages',href:'/destinations?famille=eaux-paysages',icon:Waves},{label:'Culture et musées',href:'/destinations?famille=culture-musees',icon:Landmark},{label:'Villes et patrimoine',href:'/destinations?famille=patrimoine',icon:Home},{label:'Enfants',href:'/destinations/enfants',icon:Smile},{label:'Toutes les destinations',href:'/destinations',icon:Globe2}]},
  {label:'Les métiers',href:'/metiers',icon:BriefcaseBusiness,description:'Explorez les savoir-faire et trouvez votre voie.',items:[{label:'Mines',href:'/metiers?domaine=mines',icon:Pickaxe},{label:'Agriculture',href:'/metiers?domaine=agriculture',icon:Sprout},{label:'BTP',href:'/metiers?domaine=btp',icon:HardHat},{label:'Métiers du tourisme',href:'/metiers?domaine=tourisme',icon:Compass},{label:'Environnement',href:'/metiers?domaine=environnement',icon:Leaf},{label:'Enfants',href:'/metiers/enfants',icon:Smile},{label:'Tous les métiers',href:'/metiers',icon:BriefcaseBusiness}]},
  {label:'Actualité',href:'/actualite',icon:Newspaper,description:'Les nouvelles de VISUA et les découvertes à suivre.',items:[{label:'Toute l’actualité',href:'/actualite',icon:Newspaper},{label:'Actualité des métiers',href:'/actualite?theme=metiers',icon:BriefcaseBusiness},{label:'Actualité des territoires',href:'/actualite?theme=territoires',icon:Globe2}]},

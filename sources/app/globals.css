@@ -39,3 +39,8 @@
 @media(max-width:380px){.header .visua-logo{--logo-width:130px}.header{gap:10px}.language-switch a{min-width:30px;min-height:34px}}
 .detail-downloads li{display:flex;align-items:center;justify-content:space-between;gap:20px}.detail-downloads li>span{white-space:nowrap;font-size:11px;color:#5d7890}
 @media(max-width:600px){.detail-downloads li{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.favorite-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #c8d1d8;border-radius:100px;background:#fff;color:#1c2b33;font-size:14px;cursor:pointer}
+.favorite-button.is-compact{width:44px;padding:0}
+.favorite-button:hover,.favorite-button[aria-pressed=true]{border-color:#0064e0;color:#0064e0}
+.detail-keep{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}

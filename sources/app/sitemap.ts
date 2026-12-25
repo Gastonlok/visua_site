@@ -31,7 +31,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  // /experiences and /catalogue display the same collection.
  const pages=publicPaths.filter(path=>path!=='/experiences'&&(unavailable||
   (path!=='/metiers'||careers.size>0)&&(path!=='/destinations'||destinations.size>0)&&
-  (path!=='/catalogue'||items.length>0)));
+  (!['/catalogue','/bibliotheque'].includes(path)||items.length>0)));
  return [
   ...pages.flatMap(path=>entries(path)),
   ...news.map(row=>({...entries(newsUrl(row.id),false)[0],lastModified:row.updated_at})),

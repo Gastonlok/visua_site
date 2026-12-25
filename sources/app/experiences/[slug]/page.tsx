@@ -10,6 +10,7 @@ import {pageMetadata, ficheJsonLd, hasEnglishVersion, safeJsonLd} from '@/lib/se
 import {domainOf} from '@/lib/catalogue-metadata';
 import {documentaryPhotos} from '@/lib/documentary-photos';
 import Viewer from '@/app/viewer';
+import {FavoriteButton} from '@/components/favorites';
 import {formatBytes} from '@/lib/media-assets';
 
 export const dynamic = 'force-dynamic';
@@ -45,6 +46,7 @@ export default async function Page({params}: {params: Promise<{slug: string}>}) 
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html: safeJsonLd(ficheJsonLd(e, contentLocale))}}/>
   <SectionHero slot={'fiche.'+e.id} locale={locale} title={e.title} description={e.description} eyebrow={e.location} image={poster} alt={heroAlt} credit={heroCredit} source={e.image?e.imageSource:undefined}>
     <div className="detail-badges"><span className="pill">{e.format === 'text' ? 'Fiche à lire' : e.format === 'panorama' ? 'Panorama 360°' : e.format === 'video360' ? 'Vidéo 360°' : 'Vidéo classique'}</span><span className="pill">{e.duration}</span><span className="pill">{contentLocale === 'en' ? 'English' : 'Français'}</span></div>
+    <div className="detail-keep"><FavoriteButton slug={e.slug} title={e.title}/><Link className="favorite-button" href={'/bibliotheque/' + e.slug}>Version légère à imprimer</Link></div>
     {career && <div className="detail-actions"><a className="documentary-button copper" href="#formations">Préparer sa formation</a><Link className="documentary-button outline" href={'/contact?objet=demonstration&fiche=' + encodeURIComponent(e.id)}>Réserver une séance</Link></div>}
   </SectionHero>
   <nav className="bread" aria-label="Fil d’Ariane"><Link href="/">Accueil</Link><span>/</span><Link href={career ? '/metiers' : e.kind === 'destination' ? '/destinations' : '/experiences'}>{career ? 'Métiers' : e.kind === 'destination' ? 'Territoires' : 'Expériences'}</Link><span>/</span><span>{e.title}</span></nav>
