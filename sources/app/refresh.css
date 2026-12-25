@@ -1,0 +1,89 @@
+/* Rafraîchissement visuel : sections de l’accueil sous la vidéo et page À propos.
+   L’en-tête, le menu et la bannière vidéo ne sont pas concernés. */
+
+/* Deux univers */
+.immersive-home .universe-card{min-height:460px}
+.immersive-home .universe-card:after{background:linear-gradient(0deg,#0d202bf0,rgba(13,32,43,.42) 46%,transparent 78%)}
+
+/* Rubriques : vignettes plus hautes, avec une flèche */
+.immersive-home .home-topics h2{font-size:clamp(32px,3.1vw,46px);font-weight:400;letter-spacing:-.045em;line-height:1.1}
+.immersive-home .topic-grid li{aspect-ratio:16/9;border-radius:20px}
+.immersive-home .topic-grid li>a{justify-content:space-between;align-items:flex-end;gap:14px}
+.topic-arrow{flex-shrink:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffffff2e;color:#fff;transition:background .2s ease,color .2s ease}
+.topic-grid li>a:is(:hover,:focus-visible) .topic-arrow{background:#fff;color:#0064e0}
+
+/* Secteurs : de vrais raccourcis plutôt qu’une ligne de liens */
+.immersive-home .career-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.immersive-home .career-fields>span{display:none}
+.immersive-home .career-fields a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;min-height:84px;padding:18px 20px;border:1px solid #dce2e6;border-radius:20px;background:#fff;font-size:15px;font-weight:700;line-height:1.35;transition:border-color .2s ease,background .2s ease}
+.immersive-home .career-fields a>svg:first-child{color:#0064e0}
+.immersive-home .career-fields a:hover{border-color:#0064e0;background:#f3f8ff}
+
+/* La découverte, à votre façon */
+.immersive-home .possibility-section{padding-top:48px}
+.immersive-home .possibility-section .home-section-heading{text-align:left;max-width:none;margin-bottom:30px}
+.immersive-home .possibility-grid{gap:20px;text-align:left}
+.immersive-home .possibility-grid article{padding:34px 32px 36px;border:0;border-radius:24px;background:#edf4ff}
+.immersive-home .possibility-grid svg{box-sizing:content-box;margin:0 0 34px;padding:15px;border-radius:16px;background:#fff}
+.immersive-home .possibility-grid h3{max-width:none;margin:0;font-size:24px;letter-spacing:-.03em}
+.immersive-home .possibility-grid p{max-width:none;margin:12px 0 0;font-size:16px}
+
+.immersive-home .possibility-section h2{font-size:clamp(32px,3.1vw,46px)}
+
+/* Page À propos */
+.about-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center;margin:72px 0 84px}
+.about-story .about-introduction{max-width:none;margin:0}
+body:has(.editorial-header) .about-story .about-introduction p{font-size:clamp(20px,1.75vw,25px);line-height:1.5;letter-spacing:-.015em;color:var(--ink)}
+.about-story .about-mission{max-width:none;margin:44px 0 0;padding-top:38px;border-top:1px solid var(--rule);scroll-margin-top:130px}
+.about-story h2{font-size:clamp(28px,2.6vw,38px);text-wrap:balance}
+.about-photo-real{margin:0}
+.about-photo-real img{display:block;width:100%;aspect-ratio:4/5;max-height:680px;object-fit:cover;object-position:62% center;border-radius:26px}
+.about-photo-real figcaption{margin-top:12px;font-size:12px;color:var(--warm-muted)}
+body:has(.editorial-header) .about-page .about-universes article{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:26px;background:#f1f4f7;border:0}
+.about-universes article>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.about-universes article>div{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:32px 34px 36px}
+.about-universes h2{margin-top:0}
+.about-universes .under-link{margin-top:auto}
+.about-page .photo-discovery{margin-top:72px;border-radius:26px}
+.about-page .about-method{margin:84px 0 72px}
+.about-page .about-method h2{font-size:clamp(28px,2.6vw,38px)}
+.about-method-grid{list-style:none;padding:0;gap:20px}
+.about-method-grid>li{padding:30px 30px 34px;border-radius:24px;border:1px solid var(--rule)}
+.about-step{display:flex;align-items:center;justify-content:space-between;color:#0064e0;font-size:34px;line-height:1;letter-spacing:-.04em}
+body:has(.editorial-header) .about-page .about-method-grid svg{color:#0064e0}
+.about-method-grid h3{margin-top:38px}
+body:has(.editorial-header) .about-page .catalogue-note{padding:48px 52px;border:0;border-radius:28px;background:#003f72}
+body:has(.editorial-header) .about-page .catalogue-note h3{font-size:clamp(25px,2.3vw,33px);color:#fff;text-wrap:balance}
+body:has(.editorial-header) .about-page .catalogue-note p{margin-top:12px;font-size:16px;color:#d5e6f5}
+body:has(.editorial-header) .about-page .catalogue-note .btn{flex-shrink:0;background:#fff;color:#003f72;border-color:#fff}
+body:has(.editorial-header) .about-page .catalogue-note .btn:hover{background:#e3efff}
+
+@media(max-width:1100px){.immersive-home .career-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .about-story{grid-template-columns:1fr;margin:44px 0 56px}
+ .about-photo-real img{aspect-ratio:4/3}
+ .immersive-home .possibility-grid,.about-method-grid{grid-template-columns:1fr;gap:14px}
+ .immersive-home .possibility-grid article{padding:26px}
+ .immersive-home .possibility-grid svg{margin-bottom:22px}
+ .about-method-grid h3{margin-top:24px}
+ .about-page .about-method{margin:56px 0 48px}
+}
+@media(max-width:760px){
+ .immersive-home .universe-card{min-height:330px}
+ .immersive-home .topic-grid li:last-child{aspect-ratio:16/9;height:auto}
+ .about-universes article>div{padding:24px 24px 28px}
+ body:has(.editorial-header) .about-page .catalogue-note{align-items:flex-start;flex-direction:column;padding:32px 26px}
+}
+/* Sur téléphone, le texte passe sous la photo au lieu de couvrir les visages. */
+@media(max-width:760px){
+ .home-partners{display:block;min-height:0;padding-top:78vw;background:#f1f4f1}
+ .home-partners:after{display:none}
+ .home-partners>img,.home-partners>.page-motion>img,.home-partners>.page-motion>video{height:78vw;object-position:72% 30%}
+ .home-partners>div{margin:0;width:auto;padding:36px 6% 52px}
+}
+@media(max-width:620px){
+ .immersive-home .topic-grid li,.immersive-home .topic-grid li:last-child{aspect-ratio:2.3}
+ .immersive-home .career-fields{grid-template-columns:1fr;gap:10px}
+ .immersive-home .career-fields a{min-height:64px;padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){.topic-arrow,.immersive-home .career-fields a{transition:none}}

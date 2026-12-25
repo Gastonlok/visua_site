@@ -1,5 +1,5 @@
 import {PageVisual} from './page-visual';
-import {ArrowRight, Compass, GraduationCap, HardHat, Headset, Monitor} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, Compass, GraduationCap, HardHat, Headset, Leaf, Map, Monitor, Sprout} from 'lucide-react';
 import Link from '@/components/site-link';
 import {HeroMotion, HomeMotion} from '@/components/hero-motion';
 import {translateNode} from '@/lib/i18n/tree';
@@ -10,7 +10,7 @@ import {DiscoveryStrip} from '@/components/discovery-strip';
 import {NewsSection} from './news-section';
 import {DestinationGallery} from '@/components/destination-gallery';
 import {homeDiscoveries, destinationPhotos} from '@/lib/home-discoveries';
-import {homeTopics} from '@/lib/page-visuals';
+import {homeCareers, homeTopics} from '@/lib/page-visuals';
 
 export function HomePage({items, unavailable, locale}: {items: Experience[]; unavailable: boolean; locale: Locale}) {
  const demo = items.find(item => item.slug === 'premiers-pas-en-360');
@@ -37,7 +37,7 @@ export function HomePage({items, unavailable, locale}: {items: Experience[]; una
      <div><h3>Le tourisme</h3><p>Parcs, villes, musées et paysages de la RDC.</p><Link className="home-button light" href="#tourisme">Explorer par région <ArrowRight size={17}/></Link></div>
     </article>
     <article className="universe-card" data-reveal>
-     <PageVisual slot="home.careers" src={photos.quarry.image} alt={photos.quarry.alt} width="780" height="520" loading="lazy"/>
+     <PageVisual slot="home.careers" src={homeCareers.url} alt={homeCareers.alt} width="1536" height="1024" loading="lazy"/>
      <div><h3>Les métiers</h3><p>Des mines à l’agriculture, découvrez les savoir-faire.</p><Link className="home-button light" href="#metiers">Explorer par secteur <ArrowRight size={17}/></Link></div>
     </article>
    </div>
@@ -50,7 +50,7 @@ export function HomePage({items, unavailable, locale}: {items: Experience[]; una
    <ul className="topic-grid" data-reveal>
     {homeTopics.map(({id,label,href,visual})=><li key={id} data-topic={id}>
      <PageVisual slot={id} src={visual.url} alt="" width="810" height="266" loading="lazy"/>
-     <Link href={href}><span>{label}</span></Link>
+     <Link href={href}><span>{label}</span><i className="topic-arrow" aria-hidden="true"><ArrowUpRight size={18}/></i></Link>
     </li>)}
    </ul>
   </section>
@@ -62,7 +62,7 @@ export function HomePage({items, unavailable, locale}: {items: Experience[]; una
     <div className="career-feature-image"><PageVisual slot="home.mines" src={photos.quarry.image} alt={photos.quarry.alt} width="780" height="520" loading="lazy"/><span>À LA UNE · LES MÉTIERS</span></div>
     <div className="career-feature-copy"><span className="home-eyebrow">LES MÉTIERS DES MINES</span><h2 id="careers-title">Un monde de<br/>savoir-faire<br/>à explorer.</h2><p>Géologie, conduite d’engins, maintenance : découvrez les femmes, les hommes et les compétences qui font vivre le secteur minier.</p><Link className="home-button primary" href="/metiers?domaine=mines">Explorer les métiers miniers <ArrowRight size={17}/></Link><Link className="home-text-link" href="/metiers">Voir tous les métiers <ArrowRight size={17}/></Link></div>
    </div>
-   <nav className="career-fields" aria-label="Explorer les secteurs"><span>Et aussi</span>{[{id:'agriculture',title:'Agriculture'},{id:'btp',title:'Bâtiment & travaux publics'},{id:'tourisme',title:'Tourisme'},{id:'environnement',title:'Environnement'}].map(field=><Link key={field.id} href={'/metiers?domaine='+field.id}>{field.title}<ArrowRight size={15}/></Link>)}</nav>
+   <nav className="career-fields" aria-label="Explorer les secteurs"><span>Et aussi</span>{[{id:'agriculture',title:'Agriculture',icon:Sprout},{id:'btp',title:'Bâtiment & travaux publics',icon:HardHat},{id:'tourisme',title:'Tourisme',icon:Map},{id:'environnement',title:'Environnement',icon:Leaf}].map(({icon:Icon,...field})=><Link key={field.id} href={'/metiers?domaine='+field.id}><Icon size={24} strokeWidth={1.5} aria-hidden="true"/>{field.title}<ArrowRight size={16} aria-hidden="true"/></Link>)}</nav>
   </section>
 
   {unavailable && <div className="home-catalogue-status" role="status"><p>Les fiches du catalogue sont momentanément indisponibles. <Link href="/contact">Contactez l’équipe</Link> pour préparer votre découverte.</p></div>}

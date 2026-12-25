@@ -11,6 +11,7 @@ const city={url:'/images/kinshasa.webp',alt:'Kinshasa et ses espaces verts',cred
 const students={url:'/images/students-kinshasa.webp',alt:'Rencontre étudiante à Kinshasa en 2015',credit:'Rencontre étudiante, Kinshasa · Wouter / The EITI · 2015'};
 const panorama={url:'/images/panorama-poster.webp',alt:'Passerelle de la Forest Tower au Danemark, panorama de démonstration',credit:'Forest Tower · Danemark · Stig Nygaard'};
 const childrenVR={url:'/images/hero-enfants-vr.webp',alt:'Illustration d’enfants découvrant la réalité virtuelle avec une accompagnatrice',credit:'Illustration'};
+export const homeCareers={url:'/images/hero-btp.webp',alt:'Deux professionnels du bâtiment examinent des plans sur un chantier',credit:'Illustration'};
 export const homeTopics=[
  {id:'home.topic-parks',label:'Parcs et réserves',href:'/destinations?famille=parcs-reserves',
   visual:{url:'/images/anapi/virunga-gorilles.jpeg',alt:'Gorilles du parc des Virunga',credit:'Document touristique ANAPI'}},
@@ -31,7 +32,7 @@ export const homeTopics=[
 function slot(id:string,page:string,label:string,href:string,visual:Partial<PageVisual>&{url:string;alt:string}):VisualSlot{return {id,page,label,href,fallback:{kind:'image',poster:'',credit:'',source:'',rightsConfirmed:true,...visual}}}
 export const visualSlots:VisualSlot[]=[
  slot('home.hero','Accueil','Bannière principale','/',homeHeroVisual),
- slot('home.tourism','Accueil','Univers tourisme','/#tourisme',river),slot('home.careers','Accueil','Univers métiers','/#metiers',quarry),
+ slot('home.tourism','Accueil','Univers tourisme','/#tourisme',river),slot('home.careers','Accueil','Univers métiers','/#metiers',homeCareers),
  slot('home.mines','Accueil','Les métiers des mines','/#metiers',quarry),
  slot('home.partners','Accueil','Écoles, entreprises et groupes','/',childrenVR),
  ...homeTopics.map(topic=>slot(topic.id,'Accueil · Rubriques',topic.label,'/#rubriques',topic.visual)),
