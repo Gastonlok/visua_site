@@ -24,6 +24,8 @@ export const acceptedMediaTypes:Record<string,{kind:MediaAssetKind;maximum:numbe
 
 export function mediaType(type:string){return acceptedMediaTypes[type.toLowerCase()]}
 export function mediaAssetUrl(id:string){return '/media-files/'+id}
+/** The 360° player needs CORS. A copy first cached without it would be refused, so every public player asks for it. */
+export function mediaCrossOrigin(url:string){return url.startsWith('/media-files/')?'anonymous' as const:undefined}
 export function formatBytes(size:number){
  if(size>=1_000_000)return (size/1_000_000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' Mo';
  return Math.max(1,Math.ceil(size/1000)).toLocaleString('fr-FR')+' Ko';

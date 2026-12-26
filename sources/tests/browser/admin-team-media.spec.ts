@@ -42,6 +42,8 @@ test('visual editor imports an image, replaces a page image with uploaded video 
  // Reuse the same video in an immersive home tile and check its controls stay usable above the overlay.
  const state=await (await page.request.get('/api/admin/page-visuals')).json(),value=state.values['page.destinations'].value;
  expect((await page.request.put('/api/admin/page-visuals',{headers:{Origin:origin},data:{slot:'home.tourism',version:state.values['home.tourism']?.version||0,value}})).ok()).toBe(true);
+ // Played normally first, the same file must still be usable by the 360° player.
+ expect(await publicPage.locator('.section-hero-visual video').getAttribute('crossorigin')).toBe('anonymous');
  await publicPage.goto('/');const tile=publicPage.locator('.universe-card').first();await tile.scrollIntoViewIfNeeded();await expect.poll(()=>tile.locator('video').evaluate((v:HTMLVideoElement)=>v.currentTime>0&&!v.paused)).toBe(true);await tile.getByRole('button',{name:'Mettre l’animation en pause'}).click();await expect.poll(()=>tile.locator('video').evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);await tile.screenshot({path:'outputs/public-home-tile-video.png'});
  await page.request.put('/api/admin/page-visuals',{headers:{Origin:origin},data:{slot:'home.tourism',version:(state.values['home.tourism']?.version||0)+1,value:null}});
  await page.getByRole('button',{name:'Restaurer le visuel d’origine'}).click();await expect(page.getByRole('status')).toContainText('Visuel d’origine restauré.');

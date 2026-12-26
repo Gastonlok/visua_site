@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {mediaCrossOrigin} from '@/lib/media-assets';
 import {Pause, Play} from 'lucide-react';
 import type {Locale} from '@/lib/i18n/locale';
 import {usePageVisual} from './page-visuals-provider';
@@ -72,7 +73,7 @@ export function HeroMotion({locale,visual,hero=true,priority=false}: {locale:Loc
  return <Wrapper className={hero?'hero-media':'page-motion'}>
   {(media.kind==='image'||!hero)&&<img src={media.kind==='image'?media.url:poster} width="2228" height="928" fetchPriority={hero||priority?'high':undefined} loading={hero||priority?'eager':'lazy'} alt={media.alt}/>}
   {media.kind==='video'&&hero&&failed&&<img src={poster||'/images/hero.webp'} alt={poster?media.alt:''}/>}
-  {media.kind==='video'&&!failed&&<video ref={videoRef} className={ready?'is-ready':''} poster={hero?poster:undefined} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={()=>{setReady(true);setPlaying(true)}} onPause={()=>setPlaying(false)} onError={()=>{setFailed(true);setPlaying(false)}}/>}
+  {media.kind==='video'&&!failed&&<video crossOrigin={mediaCrossOrigin(media.url)} ref={videoRef} className={ready?'is-ready':''} poster={hero?poster:undefined} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={()=>{setReady(true);setPlaying(true)}} onPause={()=>setPlaying(false)} onError={()=>{setFailed(true);setPlaying(false)}}/>}
   {media.kind==='video'&&(ready||needsPlay)&&!failed&&<button type="button" className="motion-toggle" onClick={event=>{event.preventDefault();event.stopPropagation();toggle()}} aria-label={label}>
    {playing?(!hero&&<Pause size={16} aria-hidden="true"/>):<Play size={16} aria-hidden="true"/>}
    {!hero&&<span>{locale==='en'?(playing?'Pause':'Animate'):(playing?'Pause':'Animer')}</span>}
