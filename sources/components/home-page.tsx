@@ -6,12 +6,11 @@ import {translateNode} from '@/lib/i18n/tree';
 import type {Locale} from '@/lib/i18n/locale';
 import type {Experience} from '@/lib/models';
 import {documentaryPhotos as photos} from '@/lib/documentary-photos';
-import {QuestionCards} from '@/components/question-cards';
+import {HomeQuestions} from '@/components/question-cards';
 import {NewsSection} from './news-section';
 import {DestinationGallery} from '@/components/destination-gallery';
 import {destinationPhotos} from '@/lib/home-discoveries';
 import {homeCareers, homeTopics} from '@/lib/page-visuals';
-import {questions} from '@/lib/questions';
 
 export function HomePage({items, unavailable, locale}: {items: Experience[]; unavailable: boolean; locale: Locale}) {
  const demo = items.find(item => item.slug === 'premiers-pas-en-360');
@@ -29,7 +28,7 @@ export function HomePage({items, unavailable, locale}: {items: Experience[]; una
 
   <section id="selection" className="selection-section" aria-labelledby="selection-title">
    <div className="selection-heading"><h2 id="selection-title">Notre sélection</h2><Link href="/questions" aria-label="Voir plus de questions">Voir plus</Link></div>
-   <QuestionCards items={questions.slice(0,3)} locale={locale}/>
+   <HomeQuestions locale={locale}/>
   </section>
 
   <section className="home-section universe-section" aria-labelledby="universes-title">

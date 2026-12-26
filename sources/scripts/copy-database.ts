@@ -17,7 +17,9 @@ const limit=Number(process.env.TARGET_LIMIT_MB||450);
 
 // Parents first, so foreign keys hold.
 const tables=['users','sessions','fiches','media','uploaded_images','media_assets','media_asset_chunks','points_of_interest',
- 'requests','audit_log','settings','rate_limits','subscriptions','page_visuals','news_articles'];
+ 'requests','audit_log','settings','rate_limits','subscriptions','page_visuals','news_articles','questions'];
+// Added after the Neon source stopped receiving migrations: it may not exist there.
+const optional=new Set(['questions']);
 const id=(name:string)=>'"'+name.replaceAll('"','""')+'"';
 const source=new pg.Client(connectionConfig(sourceUrl,'')),target=new pg.Client(connectionConfig(targetUrl,ca));
 
@@ -46,6 +48,7 @@ try{
  const plan:{table:string;cols:Column[]}[]=[];
  for(const table of tables){
   const [from,to]=await Promise.all([columns(source,table),columns(target,table)]);
+  if(!from.length&&to.length&&optional.has(table)){console.log(table+' : absente de la source, laissée telle quelle');continue}
   if(!from.length||JSON.stringify(from)!==JSON.stringify(to))throw new Error('Structure différente ou table absente : '+table+'. Appliquer les mêmes migrations des deux côtés.');
   if((await target.query(`SELECT 1 FROM public.${id(table)} LIMIT 1`)).rowCount)throw new Error('La cible contient déjà des données : '+table);
   plan.push({table,cols:from});

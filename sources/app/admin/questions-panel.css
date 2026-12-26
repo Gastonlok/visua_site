@@ -1,0 +1,14 @@
+.question-part{display:grid;gap:14px;min-width:0;margin:0;padding:18px;border:1px solid var(--rule);border-radius:16px}
+.question-part legend{padding:0 8px;font-weight:700}
+.question-part p{margin:0}
+.question-part .question-part{background:#f6f9fb}
+.question-part .btn,.question-add{justify-self:start}
+.question-source{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end}
+.news-picture>.question-no-photo,.news-list article>.question-no-photo{flex:0 0 auto;display:grid;place-items:center;width:min(225px,100%);aspect-ratio:2/1;border-radius:14px;background:#e4edf3;color:#52636e;font-size:14px}
+.news-list article>.question-no-photo.small{width:112px;height:76px;aspect-ratio:auto;border-radius:10px}
+.questions-panel .news-picture img{aspect-ratio:2/1}
+.question-home{margin-bottom:26px}
+.question-home .safe-form-fields>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 18px}
+.question-home label{display:grid;gap:8px;min-width:0}
+.question-home select{width:100%;min-width:0;text-overflow:ellipsis}
+@media(max-width:900px){.question-home .safe-form-fields>div,.question-source{grid-template-columns:minmax(0,1fr)}}

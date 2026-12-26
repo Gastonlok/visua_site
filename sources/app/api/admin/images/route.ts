@@ -28,7 +28,8 @@ export async function POST(request:Request){try{
  await db.transaction(async tx=>{
   await tx.query(`DELETE FROM uploaded_images WHERE fiche_id IS NULL AND created_at < now() - interval '24 hours'
    AND NOT EXISTS (SELECT 1 FROM page_visuals WHERE image_id=uploaded_images.id)
-   AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)`);
+   AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM questions WHERE image_id=uploaded_images.id)`);
   await tx.query('INSERT INTO uploaded_images (id,mime_type,data,byte_size,created_by) VALUES ($1,$2,$3,$4,$5)',[id,'image/webp',data,data.length,user.id]);
   await audit(tx,user.id,'image:upload',id);
  });

@@ -55,7 +55,8 @@ async function attachUploadedImage(tx: SqlConnection, e: Experience) {
  if(id){
   const linked=await tx.query(`UPDATE uploaded_images SET fiche_id=$1 WHERE id=$2 AND (fiche_id IS NULL OR fiche_id=$1)
    AND NOT EXISTS (SELECT 1 FROM page_visuals WHERE image_id=uploaded_images.id)
-   AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)`,[e.id,id]);
+   AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM questions WHERE image_id=uploaded_images.id)`,[e.id,id]);
   if(!linked.rowCount)throw new HttpError(400,'Image téléversée introuvable ou déjà utilisée par une autre fiche.');
   await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1 AND id<>$2',[e.id,id]);
  }else await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1',[e.id]);

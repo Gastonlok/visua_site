@@ -1,10 +1,13 @@
 import type {Locale} from './i18n/locale';
 
-type Section={heading:string;text:string};
-type Copy={title:string;answer:string;sections:Section[];alt:string;next:{label:string;href:string}};
-export type Question={slug:string;image:string;credit:string;checked:string;fr:Copy;en:Copy;sources:{title:string;url:string}[]};
+export type QuestionSection={heading:string;text:string};
+export type QuestionCopy={title:string;answer:string;sections:QuestionSection[];alt:string;next:{label:string;href:string}};
+/** English is optional: without it, the question is listed on the French site only. */
+export type Question={slug:string;image:string;credit:string;checked:string;fr:QuestionCopy;en:QuestionCopy|null;sources:{title:string;url:string}[]};
+export type EditorialQuestion=Question&{version:number;publishedAt:string|null};
+export const homeQuestionCount=3;
 
-/** Short, sourced answers. The first three are shown on the homepage. */
+/** Built-in answers. A row with the same slug in the `questions` table replaces one of them (see db/questions.ts). */
 export const questions:Question[]=[
  {
   slug:'corridor-de-lobito',image:'/images/questions/lobito.webp',credit:'Port de Lobito, Angola · David Stanley · 2015 · CC BY 2.0',checked:'2026-12-25',
@@ -161,8 +164,19 @@ export const questions:Question[]=[
 ];
 export function questionUrl(slug:string){return '/questions/'+slug}
 export function findQuestion(slug:string){return questions.find(question=>question.slug===slug)}
-export function otherQuestions(slug:string){
- const index=questions.findIndex(question=>question.slug===slug);
- return [1,2,3].map(step=>questions[(index+step)%questions.length]);
+export function questionCopy(question:Question,locale:Locale){return (locale==='en'&&question.en)||question.fr}
+/** Keeps « 1 289 km » or a final question mark from being split between two lines. Display only. */
+export function unbroken(text:string){
+ return text.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d) (?=(?:km|m|kg|m³|%|dollars|millions?|milliards?)(?![\p{L}\d]))/gu,'$1\u00a0').replace(/ (?=[?!:;»])/g,'\u00a0').replace(/« /g,'«\u00a0');
 }
-export function questionCopy(question:Question,locale:Locale){return question[locale]}
+export function questionsIn(items:Question[],locale:Locale){return locale==='en'?items.filter(question=>question.en):items}
+export function otherQuestions(items:Question[],slug:string){
+ const index=items.findIndex(question=>question.slug===slug);
+ return [...items.slice(index+1),...items.slice(0,Math.max(index,0))].slice(0,3);
+}
+/** An empty or unavailable place is filled with the first question not already shown. */
+export function homeQuestions(items:Question[],choices:string[]){
+ const chosen=Array.from({length:homeQuestionCount},(_,i)=>items.find(question=>question.slug===choices[i]));
+ const rest=items.filter(question=>!chosen.includes(question));
+ return chosen.map(question=>question??rest.shift()).filter(question=>question!==undefined);
+}

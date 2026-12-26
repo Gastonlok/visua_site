@@ -52,12 +52,21 @@ test('our selection asks three questions and leads to sourced answers in both la
  await expect(page).toHaveURL(/\/questions\/corridor-de-lobito$/);
  await expect(page.getByRole('heading',{level:1})).toHaveText('C’est quoi, le corridor de Lobito ?');
  await expect(page.locator('.question-sources li')).toHaveCount(3);
- await expect(page.locator('.question-more a')).toHaveCount(3);
+ await expect(page.locator('.question-more .question-cards a')).toHaveCount(3);
  await page.goto('/?lang=en');
  await section.getByRole('link',{name:'See more questions'}).click();
  await expect(page).toHaveURL(/\/questions\?lang=en/);
- await expect(page.locator('.question-cards a')).toHaveCount(6);
- for(const href of await page.locator('.question-cards a').evaluateAll(links=>links.map(link=>link.getAttribute('href')!))){
+ await expect(page.locator('.question-list a')).toHaveCount(6);
+ await expect(page.getByRole('link',{name:'Suggest a question'})).toHaveAttribute('href',/^\/contact\?objet=information&lang=en$/);
+ for(const path of ['/questions','/questions/corridor-de-lobito'])for(const width of [1440,800,390,320]){
+  await page.setViewportSize({width,height:900});
+  await page.goto(path+'?lang=fr');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+width).toBe(true);
+  // The first answer is visible without scrolling on a computer.
+  if(width===1440)await expect(page.locator(path==='/questions'?'.question-list li:first-child h2':'.question-intro p')).toBeInViewport();
+ }
+ await page.goto('/questions?lang=en');
+ for(const href of await page.locator('.question-list a').evaluateAll(links=>links.map(link=>link.getAttribute('href')!))){
   expect(href).toContain('lang=en');
   const response=await page.request.get(href);expect(response.status(),href).toBe(200);
   const next=/class="home-button primary" href="([^"]+)"/.exec(await response.text())![1].replaceAll('&amp;','&');

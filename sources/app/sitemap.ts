@@ -8,7 +8,8 @@ import {hasEnglishVersion,pageUrls} from '@/lib/seo';
 import {catalogueTopics,topicPath} from '@/lib/catalogue-seo';
 import {domainOf} from '@/lib/catalogue-metadata';
 import {categoryOf} from '@/lib/catalogue-groups';
-import {questions,questionUrl} from '@/lib/questions';
+import {publicQuestions} from '@/db/questions';
+import {questionUrl} from '@/lib/questions';
 export const dynamic='force-dynamic';
 
 // Next writes sitemap URL strings directly into the XML, including query separators.
@@ -22,9 +23,10 @@ function entries(path:string,translated=true):MetadataRoute.Sitemap{
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  // During a database outage, the fixed pages are still listed.
- const [{items,unavailable},news]=await Promise.all([
+ const [{items,unavailable},news,{items:questions}]=await Promise.all([
   listExperiences(),
   publishedNewsDates().catch(error=>{console.error('[sitemap]',error instanceof Error?error.message:'Erreur');return []}),
+  publicQuestions(),
  ]);
  const careers=new Set(items.filter(item=>item.kind==='metier').map(domainOf));
  const destinations=new Set(items.filter(item=>item.kind==='destination').map(categoryOf));
@@ -36,7 +38,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  return [
   ...pages.flatMap(path=>entries(path)),
   ...news.map(row=>({...entries(newsUrl(row.id),false)[0],lastModified:row.updated_at})),
-  ...questions.flatMap(question=>entries(questionUrl(question.slug)).map(page=>({...page,lastModified:question.checked,images:[xmlUrl(new URL(question.image,siteUrl()).href)]}))),
+  ...questions.flatMap(question=>entries(questionUrl(question.slug),Boolean(question.en)).map(page=>({...page,lastModified:question.checked,images:[xmlUrl(new URL(question.image,siteUrl()).href)]}))),
   ...topics.flatMap(topic=>entries(topicPath(topic))),
   ...items.flatMap(item=>entries('/experiences/'+item.slug,hasEnglishVersion(item)).map(page=>({
    ...page,lastModified:item.updatedAt,

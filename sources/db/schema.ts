@@ -93,3 +93,14 @@ export const newsArticles = pgTable('news_articles', {
  index('news_published').on(t.publishedAt),
  index('news_image').on(t.imageId),
 ]);
+
+/** Row level security closes the table to Supabase's public web API; the site connects as the owner. */
+export const questions = pgTable('questions', {
+ slug: text('slug').primaryKey(),
+ content: jsonb('content').notNull(),
+ imageId: text('image_id').references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ publishedAt: timestamp('published_at',{withTimezone:true,mode:'string'}),
+ updatedAt: date('updated_at'),
+ updatedBy: text('updated_by').references(()=>users.id,{onDelete:'set null'}),
+ version: integer('version').notNull().default(1),
+}, t=>[index('questions_image').on(t.imageId)]).enableRLS();
