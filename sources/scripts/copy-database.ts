@@ -39,7 +39,7 @@ try{
  for(const client of [source,target])await client.query("SET TIME ZONE 'UTC'; SET bytea_output='hex'; SET extra_float_digits=1; SET search_path=public");
  await source.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
 
- const extra=(await source.query<{name:string}>("SELECT tablename AS name FROM pg_tables WHERE schemaname='public' AND tablename<>'visuaa_migrations' AND NOT tablename=ANY($1::text[])",[tables])).rows;
+ const extra=(await source.query<{name:string}>("SELECT tablename AS name FROM pg_tables WHERE schemaname='public' AND tablename NOT IN ('visuaa_migrations','storage_deletions') AND NOT tablename=ANY($1::text[])",[tables])).rows;
  if(extra.length)throw new Error('Tables inconnues dans la source : '+extra.map(t=>t.name).join(', '));
  const size=Number((await source.query("SELECT coalesce(sum(pg_total_relation_size(c.oid)),0) AS size FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r'")).rows[0].size)/1048576;
  console.log('Taille des données : '+size.toFixed(1)+' Mo');

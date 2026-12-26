@@ -5,7 +5,7 @@ Les images, vidéos et PDF importés vont dans un espace R2 privé. La base gard
 - **Import** : vidéos et PDF partent du navigateur vers R2 avec un lien signé d'une heure, limité à la taille et au type annoncés. Le site contrôle ensuite le contenu avant de l'afficher. Les images passent par le site, qui les optimise.
 - **Lecture** : après contrôle des droits, le site renvoie vers un lien temporaire : jusqu'à 5 h pour un fichier publié, 2 h pour un aperçu privé. Un lien déjà ouvert reste donc valable jusqu'à son expiration après un retrait.
 - **Suppression** : des déclencheurs inscrivent les fichiers à effacer dans `storage_deletions`. La file est traitée à chaque import ou suppression de média, et reprise après une panne.
-- **Limite** : les imports sont refusés au-delà de 9 Go (`R2_MAX_BYTES`), sous les 10 Go inclus. Les sauvegardes placées dans R2 comptent aussi dans ces 10 Go, mais pas dans ce calcul.
+- **Limite** : les imports sont refusés au-delà de 4,5 Go (`R2_MAX_BYTES`) : avec leur [sauvegarde](EXPLOITATION.md), les médias restent sous les 10 Go inclus.
 
 ## Règle CORS
 Dans chaque espace de médias : **Settings > CORS Policy**. En production, garder uniquement `https://visuaa.io`.
