@@ -4,7 +4,7 @@ const password='Browser-test-password-2026!';
 async function login(page:Page,email='admin@visuaa.test'){
  await page.goto('/connexion');await page.getByLabel('Adresse e-mail',{exact:true}).fill(email);await page.getByLabel('Mot de passe',{exact:true}).fill(password);await page.getByRole('button',{name:'Se connecter',exact:true}).click();await expect(page).toHaveURL(/dashboard/);
 }
-const origin='http://127.0.0.1:3100';
+const origin='http://127.0.0.1:'+(process.env.E2E_PORT||'3100');
 test('administrator assigns roles, support follows subscriptions and content manager sees only its tools',async({page,browser})=>{
  test.setTimeout(180000);await login(page);await page.goto('/dashboard?tab=users');
  await expect(page.getByRole('heading',{name:'Utilisateurs et rôles',exact:true})).toBeVisible();

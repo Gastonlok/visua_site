@@ -68,6 +68,7 @@ SITE_URL définit toutes les URL canoniques, le sitemap, Open Graph et l'origine
 - [Migration WordPress](docs/AUDIT_MIGRATION.md)
 - [Administration](docs/ADMINISTRATION.md)
 - [Déploiement](docs/DEPLOIEMENT.md)
+- [Stockage des médias](docs/STOCKAGE.md)
 - [Exploitation et restauration](docs/EXPLOITATION.md)
 - [Sécurité et permissions](docs/SECURITE.md)
 - [Validation](docs/VALIDATION.md)

@@ -19,6 +19,18 @@ function mime(file:File){
  return extension==='mp4'?'video/mp4':extension==='webm'?'video/webm':extension==='pdf'?'application/pdf':file.type;
 }
 
+/** fetch cannot report how much has been sent. */
+function sendFile(target:{url:string;headers:Record<string,string>},file:File,onProgress:(share:number)=>void){
+ return new Promise<void>((resolve,reject)=>{
+  const request=new XMLHttpRequest(),fail=()=>reject(new Error('L’envoi du fichier a été interrompu. Vérifiez la connexion, puis réessayez.'));
+  request.open('PUT',target.url);
+  for(const [name,value] of Object.entries(target.headers))request.setRequestHeader(name,value);
+  request.upload.onprogress=event=>{if(event.lengthComputable)onProgress(event.loaded/event.total)};
+  request.onload=()=>request.status===200?resolve():fail();request.onerror=fail;request.onabort=fail;
+  request.send(file);
+ });
+}
+
 export default function MediaLibrary({category,selectedVideoUrl='',attachedIds=[],onSelectVideo,onAttachDocument}:Props){
  const [items,setItems]=useState<MediaAsset[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[message,setMessage]=useState('');
  const [query,setQuery]=useState(''),[kind,setKind]=useState(''),[categoryFilter,setCategoryFilter]=useState(''),[uploadCategory,setUploadCategory]=useState(category&&contentCategories.some(item=>item.id===category)?category:contentCategories[0].id),[progress,setProgress]=useState<number|null>(null);
@@ -33,7 +45,8 @@ export default function MediaLibrary({category,selectedVideoUrl='',attachedIds=[
   try{
    let response=await fetch('/api/admin/media-assets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:file.name,mimeType,size:file.size,category:uploadCategory})}),value=await response.json();
    if(!response.ok)throw Error(value.error);
-   for(let position=0;position<value.chunkCount;position++){
+   if(value.upload)await sendFile(value.upload,file,share=>setProgress(Math.round(share*95)));
+   else for(let position=0;position<value.chunkCount;position++){
     const start=position*value.chunkSize,chunk=file.slice(start,Math.min(start+value.chunkSize,file.size));
     response=await fetch('/api/admin/media-assets/'+value.id,{method:'PUT',headers:{'Content-Type':'application/octet-stream','X-Chunk-Index':String(position)},body:chunk});
     if(!response.ok){value=await response.json();throw Error(value.error)}

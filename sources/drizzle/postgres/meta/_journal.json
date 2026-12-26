@@ -57,6 +57,13 @@
       "when": 1798198822142,
       "tag": "0007_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798325329466,
+      "tag": "0008_object_storage",
+      "breakpoints": true
     }
   ]
 }

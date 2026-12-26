@@ -71,6 +71,6 @@ test('mobile navigation, filters, language and public SEO',async({page,request})
  const robots=await request.get('/robots.txt');expect(await robots.text()).toContain('Allow: /');
  const sitemap=await request.get('/sitemap.xml');expect(await sitemap.text()).toContain('/experiences/premiers-pas-en-360');
  const redirect=await request.get('/ancien-parcours',{maxRedirects:0});expect(redirect.status()).toBe(308);expect(redirect.headers().location).toContain('/catalogue');
- await page.goto('/experiences/premiers-pas-en-360?lang=fr');await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','http://127.0.0.1:3100/experiences/premiers-pas-en-360');
+ await page.goto('/experiences/premiers-pas-en-360?lang=fr');await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','http://127.0.0.1:'+(process.env.E2E_PORT||'3100')+'/experiences/premiers-pas-en-360');
  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });

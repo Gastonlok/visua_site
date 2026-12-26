@@ -15,7 +15,7 @@ export function proxy(request:NextRequest) {
  response.headers.set('X-Frame-Options','DENY');
  response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
  response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(), xr-spatial-tracking=(self)');
- response.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'"+(process.env.NODE_ENV==='development'?" 'unsafe-eval'":"")+"; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https:"+(process.env.NODE_ENV==='development'?' ws:':'')+"; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+ response.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'"+(process.env.NODE_ENV==='development'?" 'unsafe-eval'":"")+"; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:"+(process.env.NODE_ENV==='development'?' http://127.0.0.1:*':'')+"; connect-src 'self' https:"+(process.env.NODE_ENV==='development'?' ws: http://127.0.0.1:*':'')+"; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
  return response;
 }
 export const config={matcher:['/((?!_next/static|_next/image|favicon.ico|images/|documents/).*)']};

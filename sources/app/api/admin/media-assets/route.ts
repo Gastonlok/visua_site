@@ -7,6 +7,7 @@ import {contentCategories} from '@/lib/content-categories';
 import {MEDIA_CHUNK_BYTES,mediaAssetUrl,mediaType} from '@/lib/media-assets';
 import {can,demand,HttpError} from '@/lib/permissions';
 import {apiError,jsonBody} from '@/lib/security';
+import {cleanStorage,demandStorageRoom,mediaKey,storageEnabled,uploadTarget} from '@/lib/storage';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -28,11 +29,14 @@ export async function POST(request:Request){try{
  const accepted=mediaType(parsed.data.mimeType);
  if(!accepted)throw new HttpError(415,'Choisissez une vidéo MP4 ou WebM, ou un document PDF.');
  if(parsed.data.size>accepted.maximum)throw new HttpError(413,accepted.kind==='video'?'La vidéo dépasse la limite de 100 Mo.':'Le document dépasse la limite de 15 Mo.');
- const id=randomUUID(),chunkCount=Math.ceil(parsed.data.size/MEDIA_CHUNK_BYTES),db=await database();
+ const id=randomUUID(),direct=storageEnabled(),chunkCount=direct?0:Math.ceil(parsed.data.size/MEDIA_CHUNK_BYTES),db=await database();
  await db.transaction(async tx=>{
   await tx.query("DELETE FROM media_assets WHERE status='uploading' AND created_at < now() - interval '24 hours'");
-  await tx.query('INSERT INTO media_assets (id,name,kind,mime_type,byte_size,category,chunk_size,chunk_count,created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',[id,parsed.data.name,accepted.kind,parsed.data.mimeType,parsed.data.size,parsed.data.category,MEDIA_CHUNK_BYTES,chunkCount,user.id]);
+  if(direct)await demandStorageRoom(tx,parsed.data.size);
+  await tx.query('INSERT INTO media_assets (id,name,kind,mime_type,byte_size,category,chunk_size,chunk_count,created_by,storage) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[id,parsed.data.name,accepted.kind,parsed.data.mimeType,parsed.data.size,parsed.data.category,MEDIA_CHUNK_BYTES,chunkCount,user.id,direct?'r2':'database']);
   await audit(tx,user.id,'media:upload-start',id);
  });
+ await cleanStorage();
+ if(direct)return Response.json({id,upload:uploadTarget(mediaKey(id),parsed.data.mimeType,parsed.data.size)},{status:201,headers:{'Cache-Control':'no-store'}});
  return Response.json({id,chunkSize:MEDIA_CHUNK_BYTES,chunkCount},{status:201,headers:{'Cache-Control':'no-store'}});
  }catch(error){return apiError(error)}}

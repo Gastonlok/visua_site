@@ -48,7 +48,7 @@ Les vidéos sont muettes, en boucle, avec un bouton pause. Elles se mettent en p
 
 ## Médiathèque et fiches
 
-Les images JPEG, PNG, WebP ou AVIF sont optimisées à l’import. La médiathèque accepte les vidéos MP4/WebM jusqu’à 100 Mo et les documents PDF jusqu’à 15 Mo. Les vidéos sont importées par morceaux et stockées dans la base existante. Une vidéo non publiée reste accessible uniquement aux comptes autorisés à gérer les contenus. Aucun service de diffusion vidéo payant n’est ajouté.
+Les images JPEG, PNG, WebP ou AVIF sont optimisées à l’import. La médiathèque accepte les vidéos MP4/WebM jusqu’à 100 Mo et les documents PDF jusqu’à 15 Mo. Les fichiers sont stockés dans Cloudflare R2 s’il est configuré, sinon dans la base ([détails](STOCKAGE.md)). Une vidéo non publiée reste accessible uniquement aux comptes autorisés à gérer les contenus. Aucun service de diffusion vidéo payant n’est ajouté.
 
 Dans **Fiches du catalogue**, créer un métier, un territoire, un projet ou une démonstration. L’adresse de la fiche est fixée au premier enregistrement. Le parcours est Brouillon → À vérifier → Vérifié → Publié. L’administrateur principal et le responsable Contenus et médias peuvent publier, modifier les publications et archiver. L’éditeur travaille uniquement sur les brouillons et contenus à vérifier. Seuls les brouillons peuvent être supprimés définitivement.
 

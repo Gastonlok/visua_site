@@ -184,7 +184,7 @@ test('English home translates the new design and keeps its links localized',asyn
 test('the immersive home and catalogue remain usable without JavaScript',async ({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});
  const page=await context.newPage();
- await page.goto('http://127.0.0.1:3100/');
+ await page.goto('http://127.0.0.1:'+(process.env.E2E_PORT||'3100')+'/');
  await expect(page.getByRole('heading',{level:1})).toBeVisible();
  await expect(page.locator('.possibility-section')).toContainText('La découverte');
  await expect(page.locator('.rdc-mosaic a')).toHaveCount(5);

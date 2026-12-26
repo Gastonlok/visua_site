@@ -1,6 +1,6 @@
 import {test,expect,type APIRequestContext} from '@playwright/test';
 
-const headers={Origin:'http://127.0.0.1:3100'};
+const headers={Origin:'http://127.0.0.1:'+(process.env.E2E_PORT||'3100')};
 const endpoint='/api/admin/actualites';
 const password='Browser-test-password-2026!';
 async function login(client:APIRequestContext,email='admin@visuaa.test'){

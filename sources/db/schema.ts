@@ -31,20 +31,24 @@ export const media = pgTable('media', {
  alt: text('alt').notNull().default(''), position: integer('position').notNull().default(0),
 }, t => [index('media_fiche').on(t.ficheId)]);
 export const uploadedImages = pgTable('uploaded_images', {
- id: text('id').primaryKey(), mimeType: text('mime_type').notNull(), data: bytea('data').notNull(), byteSize: integer('byte_size').notNull(),
+ id: text('id').primaryKey(), mimeType: text('mime_type').notNull(), data: bytea('data'), byteSize: integer('byte_size').notNull(),
+ storage: text('storage').notNull().default('database'),
  ficheId: text('fiche_id').references(() => fiches.id, { onDelete: 'cascade' }),
  createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }), createdAt: date('created_at'),
-}, t => [index('uploaded_images_fiche').on(t.ficheId), index('uploaded_images_created_at').on(t.createdAt)]);
+}, t => [index('uploaded_images_fiche').on(t.ficheId), index('uploaded_images_created_at').on(t.createdAt), check('uploaded_images_storage', sql`${t.storage} = 'r2' OR (${t.storage} = 'database' AND ${t.data} IS NOT NULL)`)]);
 export const mediaAssets = pgTable('media_assets', {
  id: text('id').primaryKey(), name: text('name').notNull(), kind: text('kind').notNull(), mimeType: text('mime_type').notNull(),
  byteSize: integer('byte_size').notNull(), category: text('category').notNull(), chunkSize: integer('chunk_size').notNull(),
  chunkCount: integer('chunk_count').notNull(), status: text('status').notNull().default('uploading'),
+ storage: text('storage').notNull().default('database'),
  createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }), createdAt: date('created_at'),
-}, t => [index('media_assets_kind_category').on(t.kind, t.category), index('media_assets_created_at').on(t.createdAt)]);
+}, t => [index('media_assets_kind_category').on(t.kind, t.category), index('media_assets_created_at').on(t.createdAt), check('media_assets_storage', sql`${t.storage} IN ('database','r2')`)]);
 export const mediaAssetChunks = pgTable('media_asset_chunks', {
  mediaId: text('media_id').notNull().references(() => mediaAssets.id, { onDelete: 'cascade' }),
  position: integer('position').notNull(), data: bytea('data').notNull(), byteSize: integer('byte_size').notNull(),
 }, t => [primaryKey({columns:[t.mediaId,t.position]}), index('media_asset_chunks_media').on(t.mediaId)]);
+/** Files to remove from R2. Filled by triggers when a media row disappears, even through a cascade. */
+export const storageDeletions = pgTable('storage_deletions', { key: text('key').primaryKey(), createdAt: date('created_at') }).enableRLS();
 export const pointsOfInterest = pgTable('points_of_interest', {
  id: text('id').primaryKey(), ficheId: text('fiche_id').notNull().references(() => fiches.id, { onDelete: 'cascade' }),
  label: text('label').notNull(), description: text('description').notNull(), yaw: real('yaw').notNull(), pitch: real('pitch').notNull(),
