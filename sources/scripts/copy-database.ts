@@ -17,9 +17,9 @@ const limit=Number(process.env.TARGET_LIMIT_MB||450);
 
 // Parents first, so foreign keys hold.
 const tables=['users','sessions','fiches','media','uploaded_images','media_assets','media_asset_chunks','points_of_interest',
- 'requests','audit_log','settings','rate_limits','subscriptions','page_visuals','news_articles','questions'];
+ 'requests','audit_log','settings','rate_limits','subscriptions','page_visuals','news_articles','questions','library_terms','library_items','library_item_images','library_item_fiches','library_stats'];
 // Added after the Neon source stopped receiving migrations: it may not exist there.
-const optional=new Set(['questions']);
+const optional=new Set(['questions','library_terms','library_items','library_item_images','library_item_fiches','library_stats']);
 const id=(name:string)=>'"'+name.replaceAll('"','""')+'"';
 const source=new pg.Client(connectionConfig(sourceUrl,'')),target=new pg.Client(connectionConfig(targetUrl,ca));
 

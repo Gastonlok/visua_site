@@ -22,7 +22,7 @@ export default async function Page({params}:Props){
  if(!e)notFound();
  const locale=await getLocale(),contentLocale=locale==='en'&&!hasEnglishVersion(e)?'fr':locale;
  return translateNode(<main id="main" className="page-main light-page">
-  <nav className="light-actions" aria-label="Actions de la fiche"><Link className="under-link" href={libraryPath}>Retour à la bibliothèque</Link><PrintButton/><FavoriteButton slug={e.slug} title={e.title}/><Link className="under-link" href={'/experiences/'+e.slug}>Fiche complète</Link></nav>
+  <nav className="light-actions" aria-label="Actions de la fiche"><Link className="under-link" href={libraryPath}>Retour à la médiathèque</Link><PrintButton/><FavoriteButton slug={e.slug} title={e.title}/><Link className="under-link" href={'/experiences/'+e.slug}>Fiche complète</Link></nav>
   <article lang={contentLocale}>
    <p className="light-brand">VISUA</p>
    <h1>{e.title}</h1><p className="light-summary">{e.description}</p>

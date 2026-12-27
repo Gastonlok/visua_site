@@ -44,6 +44,7 @@ export const contentCategories:ContentCategory[]=[
  {id:'projet-educatif',label:'Projet éducatif',group:'Projets'},
  {id:'projet-culturel',label:'Projet culturel',group:'Projets'},
  {id:'projet-entreprise',label:'Projet d’entreprise',group:'Projets'},
+ {id:'mediatheque',label:'Fichiers de la médiathèque',group:'Médiathèque'},
  {id:'demonstration-360',label:'Démonstration 360°',group:'Démonstrations'},
 ];
 

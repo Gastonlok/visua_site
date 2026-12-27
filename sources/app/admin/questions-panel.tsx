@@ -14,7 +14,7 @@ const emptyCopy=():QuestionCopy=>({title:'',answer:'',alt:'',sections:[{heading:
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kinshasa'}).format(new Date());
 const blank=():EditorialQuestion=>({slug:'',version:0,image:'',credit:'',checked:today(),fr:emptyCopy(),en:null,sources:[{title:'',url:''}],publishedAt:null});
 const pages=[['/metiers','Les métiers'],['/metiers?domaine=mines','Métiers des mines'],['/metiers?domaine=agriculture','Métiers de l’agriculture'],['/destinations','Le tourisme'],
- ['/destinations?famille=parcs-reserves','Parcs et réserves'],['/destinations?famille=eaux-paysages','Eaux et paysages'],['/bibliotheque','La Bibliothèque'],['/actualite','Les actualités'],['/contact','Nous contacter']];
+ ['/destinations?famille=parcs-reserves','Parcs et réserves'],['/destinations?famille=eaux-paysages','Eaux et paysages'],['/mediatheque','La Médiathèque'],['/actualite','Les actualités'],['/contact','Nous contacter']];
 
 async function send<T>(method:'POST'|'PUT',body:unknown):Promise<T>{
  const r=await fetch(endpoint,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

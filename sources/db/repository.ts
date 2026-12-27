@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { database, type SqlConnection } from './client';
+import { demandTerms } from './library-terms';
 import type { Experience } from '../lib/models';
 import { withCatalogueMetadata } from '../lib/catalogue-metadata';
 import { HttpError, can,demand, type User } from '../lib/permissions';
@@ -56,7 +57,10 @@ async function attachUploadedImage(tx: SqlConnection, e: Experience) {
   const linked=await tx.query(`UPDATE uploaded_images SET fiche_id=$1 WHERE id=$2 AND (fiche_id IS NULL OR fiche_id=$1)
    AND NOT EXISTS (SELECT 1 FROM page_visuals WHERE image_id=uploaded_images.id)
    AND NOT EXISTS (SELECT 1 FROM news_articles WHERE image_id=uploaded_images.id)
-   AND NOT EXISTS (SELECT 1 FROM questions WHERE image_id=uploaded_images.id)`,[e.id,id]);
+   AND NOT EXISTS (SELECT 1 FROM questions WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM library_items WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM library_item_images WHERE image_id=uploaded_images.id)
+   AND NOT EXISTS (SELECT 1 FROM library_terms WHERE image_id=uploaded_images.id)`,[e.id,id]);
   if(!linked.rowCount)throw new HttpError(400,'Image téléversée introuvable ou déjà utilisée par une autre fiche.');
   await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1 AND id<>$2',[e.id,id]);
  }else await tx.query('DELETE FROM uploaded_images WHERE fiche_id=$1',[e.id]);
@@ -77,6 +81,8 @@ export async function saveContent(e: Experience, actor: User) {
   if (!old && e.version !== 0) throw new HttpError(409, 'Contenu introuvable ou version périmée.');
   if ((await tx.query('SELECT id FROM fiches WHERE slug=$1 AND id<>$2', [e.slug,e.id])).rowCount) throw new HttpError(409, 'Cette adresse existe déjà.');
   await validateMediaAssets(tx,e);
+  if(e.rubrique)await demandTerms(tx,'rubrique',[e.rubrique]);
+  if(e.subjects?.length)await demandTerms(tx,'sujet',e.subjects);
   if (old) {
    await tx.query('UPDATE fiches SET title=$1,summary=$2,body=$3,type=$4,status=$5,metadata=$6,seo_title=$7,seo_description=$8,version=version+1,updated_at=now() WHERE id=$9',
     [e.title,e.description,e.body,e.kind,e.status,metadata(e),e.seoTitle || '',e.seoDescription || '',e.id]);

@@ -98,9 +98,9 @@ export function uploadTarget(key:string,type:string,size:number){
  return {url:signedUrl('PUT',key,{expires:3600,headers:{...headers,'content-length':String(size)}}),headers};
 }
 /** The signing time is rounded to the hour so that the browser can reuse a file it already has. */
-export function downloadUrl(key:string,{type,disposition,expires}:{type:string;disposition:string;expires:number}){
+export function downloadUrl(key:string,{type,disposition,expires}:{type:string;disposition?:string;expires:number}){
  const hour=3_600_000,now=Math.floor(Date.now()/hour)*hour;
- return signedUrl('GET',key,{now,expires:3600+expires,query:{'response-content-type':type,'response-content-disposition':disposition,'response-cache-control':'private, max-age=3600'}});
+ return signedUrl('GET',key,{now,expires:3600+expires,query:{'response-content-type':type,...(disposition?{'response-content-disposition':disposition}:{}),'response-cache-control':'private, max-age=3600'}});
 }
 
 export async function demandStorageRoom(db:SqlConnection,size:number){

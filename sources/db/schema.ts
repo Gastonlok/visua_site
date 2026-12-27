@@ -1,5 +1,5 @@
 import {sql} from 'drizzle-orm';
-import { check, pgTable, pgEnum, date as pgDate, text, integer, timestamp, jsonb, index, uniqueIndex, real, customType, primaryKey } from 'drizzle-orm/pg-core';
+import { boolean, check, pgTable, pgEnum, date as pgDate, text, integer, timestamp, jsonb, index, uniqueIndex, real, customType, primaryKey } from 'drizzle-orm/pg-core';
 import type { Experience } from '../lib/models';
 export const userRole = pgEnum('user_role', ['admin', 'support', 'content_manager', 'editor', 'viewer']);
 export const userStatus = pgEnum('user_status', ['active', 'disabled']);
@@ -108,3 +108,67 @@ export const questions = pgTable('questions', {
  updatedBy: text('updated_by').references(()=>users.id,{onDelete:'set null'}),
  version: integer('version').notNull().default(1),
 }, t=>[index('questions_image').on(t.imageId)]).enableRLS();
+
+/** Categories (« rubrique ») and topics (« sujet ») changed or added in the dashboard. The built-in ones live in lib/library-terms.ts; a row with the same id replaces one of them. */
+export const libraryTerms = pgTable('library_terms', {
+ id: text('id').primaryKey(),
+ kind: text('kind').notNull(),
+ slug: text('slug').notNull(),
+ parentId: text('parent_id'),
+ label: text('label').notNull(),
+ labelEn: text('label_en').notNull().default(''),
+ description: text('description').notNull().default(''),
+ position: integer('position').notNull().default(0),
+ hidden: boolean('hidden').notNull().default(false),
+ imageId: text('image_id').references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ updatedAt: date('updated_at'),
+ updatedBy: text('updated_by').references(()=>users.id,{onDelete:'set null'}),
+ version: integer('version').notNull().default(1),
+}, t=>[check('library_terms_kind',sql`${t.kind} IN ('rubrique','sujet')`),uniqueIndex('library_terms_slug').on(t.kind,t.slug),index('library_terms_image').on(t.imageId)]).enableRLS();
+
+/** One resource of the media library. Its main file is in media_assets; a gallery has its photos in library_item_images. */
+export const libraryItems = pgTable('library_items', {
+ id: text('id').primaryKey(),
+ slug: text('slug').notNull().unique(),
+ type: text('type').notNull(),
+ title: text('title').notNull(),
+ summary: text('summary').notNull().default(''),
+ body: text('body').notNull().default(''),
+ language: text('language').notNull().default('fr'),
+ author: text('author').notNull().default(''),
+ year: integer('year'),
+ mediaId: text('media_id').references(()=>mediaAssets.id,{onDelete:'restrict'}),
+ imageId: text('image_id').references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ rubrique: text('rubrique').notNull(),
+ subjects: jsonb('subjects').$type<string[]>().notNull().default([]),
+ keywords: jsonb('keywords').$type<string[]>().notNull().default([]),
+ credit: text('credit').notNull().default(''),
+ featured: boolean('featured').notNull().default(false),
+ rightsConfirmed: boolean('rights_confirmed').notNull().default(false),
+ publishedAt: timestamp('published_at',{withTimezone:true,mode:'string'}),
+ archivedAt: timestamp('archived_at',{withTimezone:true,mode:'string'}),
+ updatedAt: date('updated_at'),
+ updatedBy: text('updated_by').references(()=>users.id,{onDelete:'set null'}),
+ version: integer('version').notNull().default(1),
+}, t=>[check('library_items_state',sql`${t.archivedAt} IS NULL OR ${t.publishedAt} IS NULL`),index('library_items_published').on(t.publishedAt),index('library_items_media').on(t.mediaId),index('library_items_image').on(t.imageId)]).enableRLS();
+
+export const libraryItemImages = pgTable('library_item_images', {
+ itemId: text('item_id').notNull().references(()=>libraryItems.id,{onDelete:'cascade'}),
+ imageId: text('image_id').notNull().references(()=>uploadedImages.id,{onDelete:'restrict'}),
+ position: integer('position').notNull(),
+ caption: text('caption').notNull().default(''),
+}, t=>[primaryKey({columns:[t.itemId,t.imageId]}),index('library_item_images_image').on(t.imageId)]).enableRLS();
+
+/** The careers and destinations a resource is about. */
+export const libraryItemFiches = pgTable('library_item_fiches', {
+ itemId: text('item_id').notNull().references(()=>libraryItems.id,{onDelete:'cascade'}),
+ ficheId: text('fiche_id').notNull().references(()=>fiches.id,{onDelete:'cascade'}),
+}, t=>[primaryKey({columns:[t.itemId,t.ficheId]}),index('library_item_fiches_fiche').on(t.ficheId)]).enableRLS();
+
+/** Daily totals only: nothing about the visitors is stored. */
+export const libraryStats = pgTable('library_stats', {
+ itemId: text('item_id').notNull().references(()=>libraryItems.id,{onDelete:'cascade'}),
+ day: pgDate('day').notNull(),
+ views: integer('views').notNull().default(0),
+ downloads: integer('downloads').notNull().default(0),
+}, t=>[primaryKey({columns:[t.itemId,t.day]})]).enableRLS();

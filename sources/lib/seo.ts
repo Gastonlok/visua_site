@@ -3,6 +3,8 @@ import { siteUrl,isPublic } from './config';
 import { publicPaths } from './settings';
 import type { Experience } from './models';
 import {questionCopy,questionUrl,type Question} from './questions';
+import {documentLanguages,documentUrl,type LibraryDocument} from './library-documents';
+import {mediaAssetUrl} from './media-assets';
 import { t } from './i18n/text';
 import type { Locale } from './i18n/locale';
 const brand='VISUA';
@@ -64,6 +66,16 @@ export function questionJsonLd(question:Question,locale:Locale='fr'){
  const copy=questionCopy(question,locale),url=pageUrls(questionUrl(question.slug))[locale];
  return {'@context':'https://schema.org','@type':'Article',headline:copy.title,description:copy.answer,url,mainEntityOfPage:url,
   inLanguage:locale,dateModified:question.checked,image:new URL(question.image,siteUrl()).href,
+  publisher:{'@type':'Organization','@id':pageUrls('/').fr+'#organization',name:brand}};
+}
+const resourceTypes:Partial<Record<LibraryDocument['type'],string>>={video:'VideoObject',video360:'VideoObject',audio:'AudioObject',galerie:'ImageGallery',panorama:'ImageObject',livre:'Book',rapport:'Report'};
+export function resourceJsonLd(document:LibraryDocument,cover:string){
+ const url=pageUrls(documentUrl(document.slug)).fr,absolute=(path:string)=>new URL(path,siteUrl()).href,media=['video','video360','audio','panorama'].includes(document.type);
+ return {'@context':'https://schema.org','@type':resourceTypes[document.type]??'DigitalDocument',name:document.title,description:document.summary,url,
+  inLanguage:document.language in documentLanguages?document.language:'fr',datePublished:document.publishedAt,dateModified:document.updatedAt,isAccessibleForFree:true,
+  ...(cover?{image:absolute(cover),thumbnailUrl:absolute(cover)}:{}),...(document.author?{author:{'@type':'Organization',name:document.author}}:{}),
+  ...(document.keywords.length?{keywords:document.keywords.join(', ')}:{}),...(document.credit?{creditText:document.credit}:{}),
+  ...(media&&document.file?{uploadDate:document.publishedAt,contentUrl:absolute(mediaAssetUrl(document.file.id)),encodingFormat:document.file.mimeType}:{}),
   publisher:{'@type':'Organization','@id':pageUrls('/').fr+'#organization',name:brand}};
 }
 export function safeJsonLd(value:unknown){return JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}

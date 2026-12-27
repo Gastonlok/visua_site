@@ -9,6 +9,7 @@ import { domains,provinces,domainOf } from '@/lib/catalogue-metadata';
 import {Pickaxe,Sprout,Compass,Leaf,HardHat} from 'lucide-react';
 import { filterCatalogue,queryValue,type SearchParams } from '@/lib/catalogue-query';
 import { catalogueGroups } from '@/lib/catalogue-groups';
+import {sectionResources} from '../mediatheque/resources-block';
 import './catalogue.css';
 
 const formatOptions = [
@@ -51,6 +52,7 @@ export default async function CataloguePage({params,kind='all',path='/catalogue'
  {result.unavailable?<Unavailable/>:<><p id="catalogue-results" className="catalogue-summary" role="status">{filtered.total} {locale==='en'?(filtered.total===1?'result':'results'):(filtered.total===1?'résultat':'résultats')}</p>
  {!filtered.total?<div className="notice"><h2>Aucun résultat</h2><p>Essayez un autre mot-clé ou élargissez les filtres.</p></div>:<div className="card-grid">{filtered.items.map(e=><Card key={e.id} item={e}/>)}</div>}
  <nav className="pagination" aria-label="Pagination">{filtered.page>1&&<Link className="btn dark" href={pagination(filtered.page-1)}>Précédent</Link>}<span>Page {filtered.page} / {filtered.pages}</span>{filtered.page<filtered.pages&&<Link className="btn dark" href={pagination(filtered.page+1)}>Suivant</Link>}</nav></>}
+ {(kind==='metier'||kind==='destination')&&filtered.page===1&&await sectionResources(kind,queryValue(params,tourism?'famille':'domaine'),locale)}
  <div className="catalogue-note"><p>Un métier à faire découvrir ou un territoire à valoriser ?</p><Link className="under-link" href="/contact">Parlons de votre projet</Link></div>
  </main>,locale);
 }

@@ -12,6 +12,7 @@ import {documentaryPhotos} from '@/lib/documentary-photos';
 import Viewer from '@/app/viewer';
 import {FavoriteButton} from '@/components/favorites';
 import {formatBytes} from '@/lib/media-assets';
+import {ficheResources} from '@/app/mediatheque/resources-block';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}) {
@@ -46,7 +47,7 @@ export default async function Page({params}: {params: Promise<{slug: string}>}) 
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html: safeJsonLd(ficheJsonLd(e, contentLocale))}}/>
   <SectionHero slot={'fiche.'+e.id} locale={locale} title={e.title} description={e.description} eyebrow={e.location} image={poster} alt={heroAlt} credit={heroCredit} source={e.image?e.imageSource:undefined}>
     <div className="detail-badges"><span className="pill">{e.format === 'text' ? 'Fiche à lire' : e.format === 'panorama' ? 'Panorama 360°' : e.format === 'video360' ? 'Vidéo 360°' : 'Vidéo classique'}</span><span className="pill">{e.duration}</span><span className="pill">{contentLocale === 'en' ? 'English' : 'Français'}</span></div>
-    <div className="detail-keep"><FavoriteButton slug={e.slug} title={e.title}/><Link className="favorite-button" href={'/bibliotheque/' + e.slug}>Version légère à imprimer</Link></div>
+    <div className="detail-keep"><FavoriteButton slug={e.slug} title={e.title}/><Link className="favorite-button" href={'/mediatheque/' + e.slug}>Version légère à imprimer</Link></div>
     {career && <div className="detail-actions"><a className="documentary-button copper" href="#formations">Préparer sa formation</a><Link className="documentary-button outline" href={'/contact?objet=demonstration&fiche=' + encodeURIComponent(e.id)}>Réserver une séance</Link></div>}
   </SectionHero>
   <nav className="bread" aria-label="Fil d’Ariane"><Link href="/">Accueil</Link><span>/</span><Link href={career ? '/metiers' : e.kind === 'destination' ? '/destinations' : '/experiences'}>{career ? 'Métiers' : e.kind === 'destination' ? 'Territoires' : 'Expériences'}</Link><span>/</span><span>{e.title}</span></nav>
@@ -78,5 +79,6 @@ export default async function Page({params}: {params: Promise<{slug: string}>}) 
    </article>
    <aside className="detail-aside"><span className="eyebrow">POUR VOTRE PUBLIC</span><h2>Comprendre ensemble.</h2><p>École, centre de formation ou entreprise : préparons une séance autour de vos questions et de votre public.</p><Link className="documentary-button copper" href={'/contact?objet=demonstration&fiche=' + encodeURIComponent(e.id)}>Réserver une séance</Link><p className="small">La date, le format et les conditions sont confirmés après échange avec l’équipe.</p><dl className="info-list"><div><dt>Lecture des fiches</dt><dd>Accès libre</dd></div><div><dt>Casque</dt><dd>Non obligatoire</dd></div></dl>{hasMedia && <><p>Le média se charge à votre demande. La description reste disponible sans 3D.</p><a className="under-link" href="#alternative">Lire l’alternative textuelle</a><p className="small">Faites une pause au moindre inconfort. La compatibilité casque doit être validée sur l’appareil utilisé.</p></>}</aside>
   </div>
+  {await ficheResources(e,locale)}
  </main>, locale);
 }

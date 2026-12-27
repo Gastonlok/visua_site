@@ -7,6 +7,7 @@ import { clientId } from '@/lib/client-id';
 import { provinces } from '@/lib/catalogue-metadata';
 import {categoriesFor,categoryLabel,contentCategories} from '@/lib/content-categories';
 import MediaLibrary from './media-library';
+import LibraryPlace from './library-place';
 import type {MediaAsset} from '@/lib/media-assets';
 const labels={draft:'Brouillon',review:'À vérifier',verified:'Vérifié',published:'Publié',archived:'Archivé'};
 function blank():Experience{return {id:clientId(),slug:'',title:'',kind:'metier',category:'exploration',domain:'mines',sector:'',location:'',description:'',body:'',image:'',imageAlt:'',imageCredit:'',imageSource:'',duration:'',format:'text',mediaUrl:'',mediaCredit:'',mediaSource:'',capturedAt:'',transcript:'',points:[],skills:[],attachments:[],status:'draft',isDemo:true,rightsConfirmed:false,version:0,updatedAt:''}}
@@ -53,6 +54,7 @@ export default function ContentPanel({userRole,userId,initialStatus='',initialCr
  {edit.kind==='metier'&&<label>Domaine<select value={edit.domain||'autre'} onChange={e=>changeDomain(e.target.value as NonNullable<Experience['domain']>)}>{['mines','agriculture','tourisme','environnement','btp','autre'].map(d=><option key={d}>{d}</option>)}</select></label>}
  {edit.kind==='destination'&&<fieldset className="province-editor"><legend>Provinces</legend><div>{provinces.map(p=><label key={p} className="check-label"><input type="checkbox" checked={edit.provinces?.includes(p)||false} onChange={e=>field('provinces',e.target.checked?[...(edit.provinces||[]),p]:(edit.provinces||[]).filter(x=>x!==p))}/>{p}</label>)}</div></fieldset>}
  <label>Catégorie<select aria-label="Classement de la fiche" value={edit.category||''} onChange={e=>field('category',e.target.value)}><option value="">Sans catégorie</option>{edit.category&&!editCategories.some(option=>option.id===edit.category)&&<option value={edit.category}>{categoryLabel(edit.category)}</option>}{editCategories.map(option=><option value={option.id} key={option.id}>{option.label}</option>)}</select></label>
+ <LibraryPlace fiche={edit} change={fields=>{setDirty(true);setEdit(current=>current?{...current,...fields}:current)}}/>
  <label>Résumé<textarea required minLength={10} maxLength={400} rows={3} value={edit.description} onChange={e=>field('description',e.target.value)}/></label>
  <label>Contenu<textarea required minLength={30} maxLength={12000} rows={8} value={edit.body} onChange={e=>field('body',e.target.value)}/></label>
  <div className="form-row"><label>Durée<input maxLength={80} value={edit.duration} onChange={e=>field('duration',e.target.value)}/></label><label>Repères (séparés par des virgules)<input value={edit.skills.join(', ')} onChange={e=>field('skills',e.target.value.split(',').map(x=>x.trim()).filter(Boolean))}/></label></div>
