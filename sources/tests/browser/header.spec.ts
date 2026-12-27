@@ -34,7 +34,7 @@ test('desktop hover opens the requested section, keeps links reachable and dismi
 test('header opens sections, closes accessibly and links to BTP and news',async({page})=>{
  await page.goto('/');
  const nav=page.getByRole('navigation',{name:'Navigation principale'});
- await expect(nav.getByRole('button')).toHaveText(['Accueil','Le tourisme','Les métiers','Actualité','Qui sommes-nous']);
+ await expect(nav.getByRole('button')).toHaveText(['Accueil','Le tourisme','Les métiers','Médiathèque','Actualité','Qui sommes-nous']);
  const careers=nav.getByRole('button',{name:'Les métiers',exact:true});
  const panel=page.locator('#navigation-panel');
  await careers.click();await expect(panel).toBeVisible();await expect(careers).toHaveAttribute('aria-expanded','true');

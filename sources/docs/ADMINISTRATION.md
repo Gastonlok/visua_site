@@ -35,7 +35,7 @@ Les éditeurs ne voient que les demandes liées aux fiches dont ils sont auteurs
 Dans **Visuels des pages** :
 
 1. Choisir la page et l’emplacement : bannière principale, univers tourisme, métiers, cartes de découverte, etc.
-2. Choisir **Image** ou **Vidéo animée**. Importer une image ou ouvrir la médiathèque pour importer/sélectionner une vidéo.
+2. Choisir **Image** ou **Vidéo animée**. Importer une image ou ouvrir les fichiers importés pour importer/sélectionner une vidéo.
 3. Pour une vidéo, conserver ou importer une image de couverture.
 4. Compléter la description accessible, le crédit/auteur et éventuellement la source HTTPS. Confirmer les droits de diffusion.
 5. Vérifier l’aperçu, puis cliquer **Publier ce visuel**. Le lien **Ouvrir la page** permet de vérifier le résultat ; actualiser une page déjà ouverte.
@@ -44,11 +44,15 @@ L’éditeur couvre les visuels de l’accueil, les bannières du tourisme et de
 
 Les vidéos sont muettes, en boucle, avec un bouton pause. Elles se mettent en pause hors écran et lorsque l’onglet est masqué. La préférence de réduction des animations et l’économie de données conservent la couverture sans téléchargement automatique. En cas d’échec de lecture, la couverture reste affichée.
 
-**Restaurer le visuel d’origine** remet le média initial pour cet emplacement. Une vidéo utilisée dans une page ou une fiche ne peut pas être supprimée de la médiathèque avant son remplacement. Les modifications concurrentes sont refusées avec un message de rechargement.
+**Restaurer le visuel d’origine** remet le média initial pour cet emplacement. Une vidéo utilisée dans une page ou une fiche ne peut pas être supprimée des fichiers importés avant son remplacement. Les modifications concurrentes sont refusées avec un message de rechargement.
 
-## Médiathèque et fiches
+## Médiathèque
 
-Les images JPEG, PNG, WebP ou AVIF sont optimisées à l’import. La médiathèque accepte les vidéos MP4/WebM jusqu’à 100 Mo et les documents PDF jusqu’à 15 Mo. Les fichiers sont stockés dans Cloudflare R2 s’il est configuré, sinon dans la base ([détails](STOCKAGE.md)). Une vidéo non publiée reste accessible uniquement aux comptes autorisés à gérer les contenus. Aucun service de diffusion vidéo payant n’est ajouté.
+Les ressources publiques (documents, vidéos, sons, galeries, visites à 360°), leurs catégories et leurs statistiques se gèrent dans **Médiathèque** : voir [MEDIATHEQUE.md](MEDIATHEQUE.md).
+
+## Fichiers importés et fiches
+
+Les images JPEG, PNG, WebP ou AVIF sont optimisées à l’import. **Médias et panoramas** accepte les vidéos MP4/WebM jusqu’à 100 Mo, les PDF jusqu’à 15 Mo et les sons jusqu’à 50 Mo. Les fichiers sont stockés dans Cloudflare R2 s’il est configuré, sinon dans la base ([détails](STOCKAGE.md)). Une vidéo non publiée reste accessible uniquement aux comptes autorisés à gérer les contenus. Aucun service de diffusion vidéo payant n’est ajouté.
 
 Dans **Fiches du catalogue**, créer un métier, un territoire, un projet ou une démonstration. L’adresse de la fiche est fixée au premier enregistrement. Le parcours est Brouillon → À vérifier → Vérifié → Publié. L’administrateur principal et le responsable Contenus et médias peuvent publier, modifier les publications et archiver. L’éditeur travaille uniquement sur les brouillons et contenus à vérifier. Seuls les brouillons peuvent être supprimés définitivement.
 

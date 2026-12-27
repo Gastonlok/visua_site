@@ -25,7 +25,7 @@ export async function startStorageStub(origin){
   }
   if(request.method==='DELETE'){store.delete(key);response.writeHead(204).end();return}
   const file=store.get(key);if(!file){response.writeHead(404).end();return}
-  const headers={'Content-Type':url.searchParams.get('response-content-type')||file.type,'Accept-Ranges':'bytes','Content-Disposition':url.searchParams.get('response-content-disposition')||'inline'};
+  const headers={'Content-Type':url.searchParams.get('response-content-type')||file.type,'Accept-Ranges':'bytes',...(url.searchParams.has('response-content-disposition')?{'Content-Disposition':url.searchParams.get('response-content-disposition')}:{})};
   const range=/^bytes=(\d+)-(\d*)$/.exec(request.headers.range||'');
   if(!range){response.writeHead(200,{...headers,'Content-Length':file.data.length}).end(file.data);return}
   const start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):Infinity,file.data.length-1);
